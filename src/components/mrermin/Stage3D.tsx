@@ -4,7 +4,8 @@ import { EffectComposer, Bloom, DepthOfField, Vignette } from '@react-three/post
 import { Suspense, useMemo, useEffect } from 'react';
 import * as THREE from 'three';
 import { useConfigurator, type ConfigData } from '@/store/mrermin';
-import { GELAENDER, RAL_FARBEN, WANDSTRUKTUREN, WPC_FARBEN, BELAG_TYPEN } from '@/lib/mrermin-data';
+import { RAL_FARBEN, WANDSTRUKTUREN, WPC_FARBEN, BELAG_TYPEN, type GelaenderDekor } from '@/lib/mrermin-data';
+import { findGelaender, useGelaenderCatalog } from '@/lib/gelaender-catalog';
 import { makeDeckTexture } from '@/lib/deck-texture';
 import { Staircase } from '@/components/three/Staircase';
 import { RailSegment } from '@/components/three/RailSegment';
@@ -28,6 +29,7 @@ const Railing = ({
   frameColor,
   art,
   id,
+  dekor,
   stairPosition,
   opening: openingProp = 1.1,
 }: {
@@ -38,6 +40,7 @@ const Railing = ({
   frameColor: string;
   art: 'stahl' | 'glas' | 'alublech';
   id: string;
+  dekor?: GelaenderDekor;
   stairPosition?: ConfigData['treppenPosition'];
   opening?: number;
 }) => {
@@ -78,6 +81,7 @@ const Railing = ({
           len={s.len}
           art={art}
           id={id}
+          dekor={dekor}
           frameColor={frameColor}
           color={color}
           height={h}
@@ -117,8 +121,9 @@ const Deck = ({
 
 const Model = () => {
   const d = useConfigurator((s) => s.data);
+  const gelaenderKatalog = useGelaenderCatalog();
   const steel = steelColor(d.oberflaeche);
-  const gel = GELAENDER.find((g) => g.id === d.gelaender)!;
+  const gel = findGelaender(gelaenderKatalog, d.gelaender);
   const frame = d.gelaenderFarbe ? steelColor(d.gelaenderFarbe) : steel;
   const floor = belagColor(d.belag);
   const wand = WANDSTRUKTUREN.find((w) => w.id === d.wand)!;
@@ -205,6 +210,7 @@ const Model = () => {
         frameColor={frame}
         art={gel.art}
         id={gel.id}
+        dekor={gel}
         stairPosition={d.treppe === 'erweitert' ? stairPosition : undefined}
         opening={stairPosition.endsWith('-quer') ? landingDepth : stairWidth}
 
@@ -221,6 +227,7 @@ const Model = () => {
             frameColor={frame}
             art={gel.art}
             id={gel.id}
+            dekor={gel}
           />
         </>
       )}
@@ -276,6 +283,7 @@ const Model = () => {
               len={r.len}
               art={gel.art}
               id={gel.id}
+            dekor={gel}
               frameColor={frame}
               color={floor}
               position={r.pos}
@@ -290,6 +298,7 @@ const Model = () => {
             railFrameColor={frame}
             railArt={gel.art}
             railId={gel.id}
+            railDekor={gel}
             position={stairLayout.stair}
             rotation={stairLayout.rotation}
           />

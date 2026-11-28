@@ -1,4 +1,7 @@
+import { useEffect, useMemo } from 'react';
+import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import type { GelaenderDekor } from '@/lib/mrermin-data';
 
 export type RailArt = 'stahl' | 'glas' | 'alublech';
 
@@ -14,9 +17,59 @@ export interface RailSegmentProps {
   height?: number;
   /** Steigung in rad (0 = waagerecht, negativ = fällt in +X) */
   slope?: number;
+  /** Externe Farbtextur und/oder Alpha-Maske für Alublech */
+  dekor?: GelaenderDekor;
   position?: [number, number, number];
   rotation?: [number, number, number];
 }
+
+const DekorPanel = ({
+  geometry,
+  dekor,
+  color,
+}: {
+  geometry: THREE.BufferGeometry;
+  dekor: GelaenderDekor;
+  color: string;
+}) => {
+  const urls = useMemo(
+    () => [dekor.textureUrl, dekor.alphaMapUrl].filter((url): url is string => Boolean(url)),
+    [dekor.textureUrl, dekor.alphaMapUrl]
+  );
+  const textures = useTexture(urls);
+  const colorTexture = dekor.textureUrl ? textures[0] : undefined;
+  const alphaTexture = dekor.alphaMapUrl ? textures[dekor.textureUrl ? 1 : 0] : undefined;
+  const repeatX = dekor.repeat?.[0] ?? 1;
+  const repeatY = dekor.repeat?.[1] ?? 1;
+
+  useEffect(() => {
+    textures.forEach((texture, index) => {
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(repeatX, repeatY);
+      texture.anisotropy = 8;
+      texture.colorSpace = urls[index] === dekor.textureUrl
+        ? THREE.SRGBColorSpace
+        : THREE.NoColorSpace;
+      texture.needsUpdate = true;
+    });
+  }, [textures, urls, repeatX, repeatY, dekor.textureUrl]);
+
+  return (
+    <mesh geometry={geometry} castShadow receiveShadow>
+      <meshStandardMaterial
+        color={dekor.color ?? color}
+        map={colorTexture}
+        alphaMap={alphaTexture}
+        transparent={Boolean(alphaTexture)}
+        alphaTest={alphaTexture ? 0.45 : 0}
+        metalness={0.72}
+        roughness={0.38}
+        side={THREE.DoubleSide}
+      />
+    </mesh>
+  );
+};
 
 /**
  * Ein Geländer-Segment (Handlauf, Pfosten, Füllung) — wird sowohl für das
@@ -30,6 +83,7 @@ export const RailSegment = ({
   color = '#8a8378',
   height = 1.1,
   slope = 0,
+  dekor,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
 }: RailSegmentProps) => {
@@ -58,7 +112,6 @@ export const RailSegment = ({
     geo.translate(0, 0, -0.006);
     return geo;
   };
-
 
   return (
     <group position={position} rotation={rotation}>
@@ -100,31 +153,45 @@ export const RailSegment = ({
       )}
 
       {art === 'alublech' && (
-        <mesh geometry={panelGeo(0.06, h - 0.06)}>
-          <meshStandardMaterial color={color} metalness={0.85} roughness={0.3} side={THREE.DoubleSide} />
-        </mesh>
+        dekor && (dekor.textureUrl || dekor.alphaMapUrl) ? (
+          <DekorPanel
+            key={`${dekor.textureUrl ?? ''}-${dekor.alphaMapUrl ?? ''}`}
+            geometry={panelGeo(0.06, h - 0.06)}
+            dekor={dekor}
+            color={color}
+          />
+        ) : (
+          <mesh geometry={panelGeo(0.06, h - 0.06)}>
+            <meshStandardMaterial color={color} metalness={0.85} roughness={0.3} side={THREE.DoubleSide} />
+          </mesh>
+        )
       )}
 
-      {art === 'stahl' &&
-        (id === '002'
-          ? Array.from({ length: 4 }).map((_, b) => (
-              <mesh key={b} geometry={panelGeo(0.22 + b * 0.28 - 0.025, 0.22 + b * 0.28 + 0.025)}>
-                <meshStandardMaterial color={frameColor} metalness={0.8} roughness={0.3} side={THREE.DoubleSide} />
-              </mesh>
-            ))
-          : Array.from({ length: barCount }).map((_, b, arr) => {
-              const x = -len / 2 + 0.06 + (b * (len - 0.12)) / (arr.length - 1);
-              return (
-                <mesh key={b} position={[x, baseY(x) + h / 2, 0]}>
-                  <cylinderGeometry args={[0.012, 0.012, h - 0.12, 8]} />
-                  <meshStandardMaterial
-                    color={id === '003' ? '#d3d8db' : frameColor}
-                    metalness={0.9}
-                    roughness={id === '003' ? 0.15 : 0.35}
-                  />
+      {art === 'stahl' && (
+        // Keine Flachstahl-Meshes als Rundstäbe recyceln: Sonst bleiben beim
+        // Variantenwechsel alte Transformationen und dadurch falsche Abstände bestehen.
+        <group key={`stahl-${id}`}>
+          {id === '002'
+            ? Array.from({ length: 4 }).map((_, b) => (
+                <mesh key={b} geometry={panelGeo(0.22 + b * 0.28 - 0.025, 0.22 + b * 0.28 + 0.025)}>
+                  <meshStandardMaterial color={frameColor} metalness={0.8} roughness={0.3} side={THREE.DoubleSide} />
                 </mesh>
-              );
-            }))}
+              ))
+            : Array.from({ length: barCount }).map((_, b, arr) => {
+                const x = -len / 2 + 0.06 + (b * (len - 0.12)) / (arr.length - 1);
+                return (
+                  <mesh key={b} position={[x, baseY(x) + h / 2, 0]}>
+                    <cylinderGeometry args={[0.012, 0.012, h - 0.12, 8]} />
+                    <meshStandardMaterial
+                      color={id === '003' ? '#d3d8db' : frameColor}
+                      metalness={0.9}
+                      roughness={id === '003' ? 0.15 : 0.35}
+                    />
+                  </mesh>
+                );
+              })}
+        </group>
+      )}
     </group>
   );
 };

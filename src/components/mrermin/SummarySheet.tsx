@@ -3,12 +3,14 @@ import { Button } from '@/components/ui/button';
 import { useConfigurator } from '@/store/mrermin';
 import { calcPrice } from '@/lib/mrermin-price';
 import { eur } from '@/lib/mrermin-data';
+import { useGelaenderCatalog } from '@/lib/gelaender-catalog';
 import { Receipt } from 'lucide-react';
 
 export const SummarySheet = () => {
   const data = useConfigurator((s) => s.data);
   const setStep = useConfigurator((s) => s.setStep);
-  const price = calcPrice(data);
+  const gelaenderKatalog = useGelaenderCatalog();
+  const price = calcPrice(data, gelaenderKatalog);
 
   return (
     <Sheet>

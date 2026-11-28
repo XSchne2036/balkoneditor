@@ -2,7 +2,7 @@ export type BelagTyp = 'wpc' | 'alu' | 'feinstein';
 export type WpcProfil = 'hohl' | 'voll';
 export type WpcOberflaeche = 'matt' | 'unbehandelt' | 'gebuerstet';
 export type WpcFarbe = 'anthrazit' | 'grau' | 'braun' | 'schoko';
-export type GelaenderId = '001' | '002' | '003' | '004' | '005' | '006' | '008';
+export type GelaenderId = string;
 export type WandId = 'ziegel' | 'braun' | 'hell' | 'grunge';
 export type MontageAnimation = 'aus' | 'langsam' | 'normal' | 'schnell';
 export type ExtraKey = 'statik' | 'bauantrag' | 'montage' | 'montageassistent' | 'aufmass' | 'geraest';
@@ -93,19 +93,46 @@ export const FEUERVERZINKT_HINWEIS =
 
 export type GelaenderArt = 'stahl' | 'glas' | 'alublech';
 
-export const GELAENDER: {
+export interface GelaenderDekor {
+  textureUrl?: string;
+  alphaMapUrl?: string;
+  color?: string;
+  repeat?: [number, number];
+}
+
+export interface GelaenderDefinition extends GelaenderDekor {
   id: GelaenderId;
   name: string;
   art: GelaenderArt;
   img: string;
-}[] = [
+}
+
+export const GELAENDER: GelaenderDefinition[] = [
   { id: '001', name: 'Stahlgeländer feuerverzinkt', art: 'stahl', img: '/ballkoni-001.png' },
   { id: '002', name: 'Flachstahlgeländer feuerverzinkt', art: 'stahl', img: '/ballkoni-002.png' },
   { id: '003', name: 'Edelstahlgeländer', art: 'stahl', img: '/ballkoni-003.png' },
   { id: '004', name: 'VSG Glas klar', art: 'glas', img: '/ballkoni-004.png' },
   { id: '005', name: 'VSG Glas matt', art: 'glas', img: '/ballkoni-005.png' },
   { id: '006', name: 'VSG-TVG Sicherheitsglas', art: 'glas', img: '/ballkoni-006.png' },
+  {
+    id: '007',
+    name: 'Alublech Holzoptik',
+    art: 'alublech',
+    img: '/ballkoni-007.png',
+    textureUrl: '/textures/alublech-holz.png',
+    color: '#ffffff',
+    repeat: [1, 1],
+  },
   { id: '008', name: 'Alublech Muster', art: 'alublech', img: '/ballkoni-008.png' },
+  {
+    id: '009',
+    name: 'Alublech Laserschnitt Flora',
+    art: 'alublech',
+    img: '/ballkoni-009.png',
+    alphaMapUrl: '/textures/laser-flora-alpha.png',
+    color: '#566067',
+    repeat: [1, 1],
+  },
 ];
 
 export const WANDSTRUKTUREN: { id: WandId; label: string; color: string; accent: string }[] = [

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "kunde-holz-eiche",
+    "name": "Alublech Holzoptik Eiche",
+    "art": "alublech",
+    "img": "/uploads/kunde/holz-eiche-vorschau.jpg",
+    "textureUrl": "/uploads/kunde/holz-eiche.jpg",
+    "color": "#ffffff",
+    "repeat": [1, 1]
+  },
+  {
+    "id": "kunde-laser-flora",
+    "name": "Alublech Laserschnitt Flora",
+    "art": "alublech",
+    "img": "/uploads/kunde/laser-flora-vorschau.png",
+    "alphaMapUrl": "/uploads/kunde/laser-flora-alpha.png",
+    "color": "#383E42",
+    "repeat": [1, 1]
+  }
+]

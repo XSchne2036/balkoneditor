@@ -17,7 +17,6 @@ import {
   BELAG_TYPEN,
   EXTRAS,
   FEUERVERZINKT_HINWEIS,
-  GELAENDER,
   MONTAGE_ANIMATIONEN,
   WANDSTRUKTUREN,
   WPC_FARBEN,
@@ -28,6 +27,7 @@ import {
   meter,
 } from '@/lib/mrermin-data';
 import { calcPrice } from '@/lib/mrermin-price';
+import { findGelaender, useGelaenderCatalog } from '@/lib/gelaender-catalog';
 import { RalPicker } from './RalPicker';
 import { Check, Info, Plus } from 'lucide-react';
 import { toast } from 'sonner';
@@ -340,12 +340,13 @@ export const StepFarbe = () => {
 export const StepGelaender = () => {
   const d = useConfigurator((s) => s.data);
   const update = useConfigurator((s) => s.update);
-  const art = GELAENDER.find((g) => g.id === d.gelaender)!.art;
+  const gelaenderKatalog = useGelaenderCatalog();
+  const art = findGelaender(gelaenderKatalog, d.gelaender).art;
   return (
     <div className="space-y-6">
       <Field label="Geländer">
         <div className="grid grid-cols-2 gap-3">
-          {GELAENDER.map((g) => (
+          {gelaenderKatalog.map((g) => (
             <button
               key={g.id}
               type="button"
@@ -474,10 +475,11 @@ export const StepKontakt = () => {
   const data = useConfigurator((s) => s.data);
   const setKontakt = useConfigurator((s) => s.setKontakt);
   const reset = useConfigurator((s) => s.reset);
+  const gelaenderKatalog = useGelaenderCatalog();
 
   const submit = (ev: React.FormEvent) => {
     ev.preventDefault();
-    const price = calcPrice(data);
+    const price = calcPrice(data, gelaenderKatalog);
     const lines = [
       `Anrede: ${k.anrede}`,
       `Name: ${k.vorname} ${k.nachname}`,

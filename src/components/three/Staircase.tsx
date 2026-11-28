@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { RailSegment, type RailArt } from '@/components/three/RailSegment';
+import type { GelaenderDekor } from '@/lib/mrermin-data';
 
 /** 5 mm — oberste Stufe wird um diesen Betrag angehoben, damit sie das Podest berührt. */
 export const TOP_GAP_TO_PLATFORM = 0.005;
@@ -26,6 +27,8 @@ export interface StaircaseProps {
   railId?: string;
   /** Farbe des Treppengeländers (wie Balkongeländer) */
   railFrameColor?: string;
+  /** Dekor des Treppengeländers (wie Balkongeländer) */
+  railDekor?: GelaenderDekor;
   position?: [number, number, number];
   rotation?: [number, number, number];
 }
@@ -45,6 +48,7 @@ export const Staircase = ({
   railArt = 'stahl',
   railId = '001',
   railFrameColor,
+  railDekor,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
 }: StaircaseProps) => {
@@ -130,6 +134,7 @@ export const Staircase = ({
           art={railArt}
           id={railId}
           frameColor={railFrameColor ?? steelColor}
+          dekor={railDekor}
           color={stepColor}
           position={[(sx * (width + stringer.thickness)) / 2, totalRise / 2, run / 2]}
           rotation={[0, -Math.PI / 2, 0]}

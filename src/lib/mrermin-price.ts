@@ -1,4 +1,4 @@
-import { EXTRAS, GELAENDER } from '@/lib/mrermin-data';
+import { EXTRAS, GELAENDER, type GelaenderDefinition } from '@/lib/mrermin-data';
 import type { ConfigData } from '@/store/mrermin';
 
 export interface PriceItem {
@@ -13,7 +13,7 @@ export interface PriceResult {
   brutto: number;
 }
 
-export function calcPrice(d: ConfigData): PriceResult {
+export function calcPrice(d: ConfigData, gelaenderKatalog: GelaenderDefinition[] = GELAENDER): PriceResult {
   const flaeche = d.breite * d.tiefe;
   const items: PriceItem[] = [];
 
@@ -25,7 +25,7 @@ export function calcPrice(d: ConfigData): PriceResult {
     value: basis,
   });
 
-  const art = GELAENDER.find((g) => g.id === d.gelaender)!;
+  const art = gelaenderKatalog.find((g) => g.id === d.gelaender) ?? GELAENDER[0];
   const gFactor = art.art === 'glas' ? 540 : art.art === 'alublech' ? 460 : 380;
   items.push({ label: art.name, value: d.breite * gFactor });
 
