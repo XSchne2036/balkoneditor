@@ -33,7 +33,7 @@ export interface ConfigData {
   etagen: 1 | 2;
   tragvariante: 'selbst' | 'wandseitig';
   treppe: 'keine' | 'erweitert';
-  treppenPosition: 'vorn-links' | 'vorn-rechts' | 'seitlich-links' | 'seitlich-rechts';
+  treppenPosition: 'vorn-links' | 'vorn-rechts' | 'vorn-links-quer' | 'vorn-rechts-quer' | 'seitlich-links' | 'seitlich-rechts';
   belag: {
     typ: BelagTyp;
     wpcProfil: WpcProfil;

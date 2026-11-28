@@ -196,8 +196,10 @@ export const StepAufbau = () => {
           <div className="mt-3 grid grid-cols-2 gap-2">
             {(
               [
-                { id: 'vorn-links', label: 'Vorn links' },
-                { id: 'vorn-rechts', label: 'Vorn rechts' },
+                { id: 'vorn-links', label: 'Vorn links – geradeaus' },
+                { id: 'vorn-rechts', label: 'Vorn rechts – geradeaus' },
+                { id: 'vorn-links-quer', label: 'Vorn links – quer (platzsparend)' },
+                { id: 'vorn-rechts-quer', label: 'Vorn rechts – quer (platzsparend)' },
                 { id: 'seitlich-links', label: 'Seitlich links' },
                 { id: 'seitlich-rechts', label: 'Seitlich rechts' },
               ] as const
@@ -492,7 +494,7 @@ export const StepKontakt = () => {
       `- Tragvariante: ${data.tragvariante}`,
       `- Treppe: ${
         data.treppe === 'erweitert'
-          ? `mit Anschluss-Podest (${(data.treppenPosition ?? 'vorn-rechts').replace('-', ' ')})`
+          ? `mit Anschluss-Podest (${(data.treppenPosition ?? 'vorn-rechts').replace(/-/g, ' ')})`
           : 'keine'
       }`,
       `- Belag: ${data.belag.typ} (${data.belag.wpcProfil}, ${data.belag.wpcOberflaeche}, ${data.belag.wpcFarbe})`,

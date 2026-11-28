@@ -3,7 +3,7 @@ import { OrbitControls, ContactShadows, Environment } from '@react-three/drei';
 import { EffectComposer, Bloom, DepthOfField, Vignette } from '@react-three/postprocessing';
 import { Suspense, useMemo, useEffect } from 'react';
 import * as THREE from 'three';
-import { useConfigurator } from '@/store/mrermin';
+import { useConfigurator, type ConfigData } from '@/store/mrermin';
 import { GELAENDER, RAL_FARBEN, WANDSTRUKTUREN, WPC_FARBEN, BELAG_TYPEN } from '@/lib/mrermin-data';
 import { makeDeckTexture } from '@/lib/deck-texture';
 import { Staircase } from '@/components/three/Staircase';
@@ -38,7 +38,7 @@ const Railing = ({
   frameColor: string;
   art: 'stahl' | 'glas' | 'alublech';
   id: string;
-  stairPosition?: 'vorn-links' | 'vorn-rechts' | 'seitlich-links' | 'seitlich-rechts';
+  stairPosition?: ConfigData['treppenPosition'];
   opening?: number;
 }) => {
   const h = 1.1;
@@ -56,6 +56,8 @@ const Railing = ({
 
     if (stairPosition === 'vorn-links') addFront(-width / 2 + opening, width / 2);
     else if (stairPosition === 'vorn-rechts') addFront(-width / 2, width / 2 - opening);
+    else if (stairPosition === 'vorn-links-quer') addFront(-width / 2 + opening, width / 2);
+    else if (stairPosition === 'vorn-rechts-quer') addFront(-width / 2, width / 2 - opening);
     else addFront(-width / 2, width / 2);
 
     // Bei seitlicher Treppe liegt das Podest hinten (wandseitig) -> Öffnung hinten.
@@ -144,6 +146,22 @@ const Model = () => {
         ] as Rail[],
       };
     }
+    if (stairPosition === 'vorn-links-quer' || stairPosition === 'vorn-rechts-quer') {
+      // Platzsparend: Podest vor der Balkonecke, Treppe läuft parallel zur Front zur Mitte hin abwärts.
+      const s = stairPosition === 'vorn-links-quer' ? -1 : 1;
+      const lx = s * (d.breite / 2 - landingDepth / 2);
+      const lz = d.tiefe / 2 + stairWidth / 2;
+      return {
+        stair: [s * (d.breite / 2 - landingDepth), 0, lz] as [number, number, number],
+        rotation: [0, (-s * Math.PI) / 2, 0] as [number, number, number],
+        landing: [lx, h, lz] as [number, number, number],
+        landingSize: [landingDepth, 0.16, stairWidth] as [number, number, number],
+        landingRails: [
+          { pos: [s * (d.breite / 2), h, lz], len: stairWidth, rot: Math.PI / 2 },
+          { pos: [lx, h, d.tiefe / 2 + stairWidth], len: landingDepth, rot: 0 },
+        ] as Rail[],
+      };
+    }
     const dir = stairPosition === 'seitlich-links' ? -1 : 1;
     // Podest hinten (wandseitig) neben dem Balkon, genau so breit wie die Treppe.
     const sideX = dir * (d.breite / 2 + landingDepth / 2);
@@ -188,7 +206,7 @@ const Model = () => {
         art={gel.art}
         id={gel.id}
         stairPosition={d.treppe === 'erweitert' ? stairPosition : undefined}
-        opening={stairWidth}
+        opening={stairPosition.endsWith('-quer') ? landingDepth : stairWidth}
 
       />
 
