@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
+import { HandrailNetwork } from '@/components/three/HandrailNetwork';
+import type { RailEdge } from '@/lib/handrail-path';
 
 export type PlatformMaterial = 'douglasie' | 'wpc' | 'alu';
 export type RailingStyle = 'glass' | 'glass-double' | 'bars';
@@ -159,8 +161,18 @@ export const BalconyModel = ({
     return bars;
   }, [width, depth, railingStyle]);
 
+  const handrailEdges = useMemo(() => {
+    const runs = (height: number): RailEdge[] => [
+      [[-width / 2, height, -depth / 2], [-width / 2, height, depth / 2]],
+      [[-width / 2, height, depth / 2], [width / 2, height, depth / 2]],
+      [[width / 2, height, depth / 2], [width / 2, height, -depth / 2]],
+    ];
+    const edges = runs(platformHeight + railingHeight);
+    if (railingStyle === 'glass-double') edges.push(...runs(platformHeight + railingHeight * 0.7));
+    return edges;
+  }, [width, depth, platformHeight, railingHeight, railingStyle]);
+
   const hasGlass = railingStyle === 'glass' || railingStyle === 'glass-double';
-  const hasDoubleHandrail = railingStyle === 'glass-double';
   const hasBars = railingStyle === 'bars';
 
   return (
@@ -199,65 +211,7 @@ export const BalconyModel = ({
         </mesh>
       ))}
 
-      {/* Top handrail - front */}
-      <mesh
-        position={[0, platformHeight + railingHeight, depth / 2]}
-        rotation={[0, 0, Math.PI / 2]}
-        material={steelMat}
-        castShadow
-      >
-        <cylinderGeometry args={[railingBarRadius * 1.5, railingBarRadius * 1.5, width, 8]} />
-      </mesh>
-
-      {/* Top handrail - left side */}
-      <mesh
-        position={[-width / 2, platformHeight + railingHeight, 0]}
-        rotation={[Math.PI / 2, 0, 0]}
-        material={steelMat}
-        castShadow
-      >
-        <cylinderGeometry args={[railingBarRadius * 1.5, railingBarRadius * 1.5, depth, 8]} />
-      </mesh>
-
-      {/* Top handrail - right side */}
-      <mesh
-        position={[width / 2, platformHeight + railingHeight, 0]}
-        rotation={[Math.PI / 2, 0, 0]}
-        material={steelMat}
-        castShadow
-      >
-        <cylinderGeometry args={[railingBarRadius * 1.5, railingBarRadius * 1.5, depth, 8]} />
-      </mesh>
-
-      {/* Double handrail (lower rail) for glass-double style */}
-      {hasDoubleHandrail && (
-        <>
-          <mesh
-            position={[0, platformHeight + railingHeight * 0.7, depth / 2]}
-            rotation={[0, 0, Math.PI / 2]}
-            material={steelMat}
-            castShadow
-          >
-            <cylinderGeometry args={[railingBarRadius * 1.2, railingBarRadius * 1.2, width, 8]} />
-          </mesh>
-          <mesh
-            position={[-width / 2, platformHeight + railingHeight * 0.7, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            material={steelMat}
-            castShadow
-          >
-            <cylinderGeometry args={[railingBarRadius * 1.2, railingBarRadius * 1.2, depth, 8]} />
-          </mesh>
-          <mesh
-            position={[width / 2, platformHeight + railingHeight * 0.7, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            material={steelMat}
-            castShadow
-          >
-            <cylinderGeometry args={[railingBarRadius * 1.2, railingBarRadius * 1.2, depth, 8]} />
-          </mesh>
-        </>
-      )}
+      <HandrailNetwork edges={handrailEdges} color={`#${STEEL_MATERIAL.color.toString(16)}`} />
 
       {/* Glass panels */}
       {hasGlass && (

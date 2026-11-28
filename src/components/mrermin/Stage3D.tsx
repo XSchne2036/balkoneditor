@@ -7,7 +7,10 @@ import { useConfigurator, type ConfigData } from '@/store/mrermin';
 import { RAL_FARBEN, WANDSTRUKTUREN, WPC_FARBEN, BELAG_TYPEN, type GelaenderDekor } from '@/lib/mrermin-data';
 import { findGelaender, useGelaenderCatalog } from '@/lib/gelaender-catalog';
 import { makeDeckTexture } from '@/lib/deck-texture';
-import { Staircase } from '@/components/three/Staircase';
+import { Staircase, TOP_GAP_TO_PLATFORM } from '@/components/three/Staircase';
+import { HandrailNetwork } from '@/components/three/HandrailNetwork';
+import { compactStairLayout } from '@/lib/stair-clearance';
+import type { RailEdge, RailPoint } from '@/lib/handrail-path';
 import { RailSegment } from '@/components/three/RailSegment';
 
 
@@ -18,7 +21,36 @@ const steelColor = (oberflaeche: string) => {
 
 const belagColor = (belag: ReturnType<typeof useConfigurator.getState>['data']['belag']) => {
   if (belag.typ === 'wpc') return WPC_FARBEN.find((f) => f.id === belag.wpcFarbe)?.color ?? '#5c554e';
-  return BELAG_TYPEN.find((b) => b.id === belag.typ)!.color;
+  return BELAG_TYPEN.find((b) => b.id === belag.typ)?.color ?? '#5c554e';
+};
+
+type LayoutRail = { pos: readonly [number, number, number]; len: number; rot: number };
+
+const balconyRails = (width: number, depth: number, stairPosition?: ConfigData['treppenPosition'], openingSize = 1.1): LayoutRail[] => {
+    const opening = openingSize;
+    const segments: { pos: readonly [number, number, number]; len: number; rot: number }[] = [];
+    const addFront = (from: number, to: number) => {
+      if (to - from > 0.1) segments.push({ pos: [(from + to) / 2, 0, depth / 2], len: to - from, rot: 0 });
+    };
+    const addSide = (x: number, from: number, to: number) => {
+      if (to - from > 0.1) {
+        segments.push({ pos: [x, 0, (from + to) / 2], len: to - from, rot: Math.PI / 2 });
+      }
+    };
+
+    if (stairPosition === 'vorn-links') addFront(-width / 2 + opening, width / 2);
+    else if (stairPosition === 'vorn-rechts') addFront(-width / 2, width / 2 - opening);
+    else if (stairPosition === 'vorn-links-quer') addFront(-width / 2 + opening, width / 2);
+    else if (stairPosition === 'vorn-rechts-quer') addFront(-width / 2, width / 2 - opening);
+    else addFront(-width / 2, width / 2);
+
+    // Bei seitlicher Treppe liegt das Podest hinten (wandseitig) -> Öffnung hinten.
+    if (stairPosition === 'seitlich-links') addSide(-width / 2, -depth / 2 + opening, depth / 2);
+    else addSide(-width / 2, -depth / 2, depth / 2);
+
+    if (stairPosition === 'seitlich-rechts') addSide(width / 2, -depth / 2 + opening, depth / 2);
+    else addSide(width / 2, -depth / 2, depth / 2);
+    return segments;
 };
 
 const Railing = ({
@@ -45,32 +77,7 @@ const Railing = ({
   opening?: number;
 }) => {
   const h = 1.1;
-  const sides = useMemo(() => {
-    const opening = Math.min(openingProp, width - 0.3, depth - 0.3);
-    const segments: { pos: readonly [number, number, number]; len: number; rot: number }[] = [];
-    const addFront = (from: number, to: number) => {
-      if (to - from > 0.1) segments.push({ pos: [(from + to) / 2, 0, depth / 2], len: to - from, rot: 0 });
-    };
-    const addSide = (x: number, from: number, to: number) => {
-      if (to - from > 0.1) {
-        segments.push({ pos: [x, 0, (from + to) / 2], len: to - from, rot: Math.PI / 2 });
-      }
-    };
-
-    if (stairPosition === 'vorn-links') addFront(-width / 2 + opening, width / 2);
-    else if (stairPosition === 'vorn-rechts') addFront(-width / 2, width / 2 - opening);
-    else if (stairPosition === 'vorn-links-quer') addFront(-width / 2 + opening, width / 2);
-    else if (stairPosition === 'vorn-rechts-quer') addFront(-width / 2, width / 2 - opening);
-    else addFront(-width / 2, width / 2);
-
-    // Bei seitlicher Treppe liegt das Podest hinten (wandseitig) -> Öffnung hinten.
-    if (stairPosition === 'seitlich-links') addSide(-width / 2, -depth / 2 + opening, depth / 2);
-    else addSide(-width / 2, -depth / 2, depth / 2);
-
-    if (stairPosition === 'seitlich-rechts') addSide(width / 2, -depth / 2 + opening, depth / 2);
-    else addSide(width / 2, -depth / 2, depth / 2);
-    return segments;
-  }, [width, depth, stairPosition, openingProp]);
+  const sides = useMemo(() => balconyRails(width, depth, stairPosition, openingProp), [width, depth, stairPosition, openingProp]);
 
 
   return (
@@ -85,6 +92,7 @@ const Railing = ({
           frameColor={frameColor}
           color={color}
           height={h}
+          handrail={false}
           position={[s.pos[0], 0, s.pos[2]]}
           rotation={[0, s.rot, 0]}
         />
@@ -126,7 +134,7 @@ const Model = () => {
   const gel = findGelaender(gelaenderKatalog, d.gelaender);
   const frame = d.gelaenderFarbe ? steelColor(d.gelaenderFarbe) : steel;
   const floor = belagColor(d.belag);
-  const wand = WANDSTRUKTUREN.find((w) => w.id === d.wand)!;
+  const wand = WANDSTRUKTUREN.find((w) => w.id === d.wand) ?? WANDSTRUKTUREN[0];
   const h = d.podesthoehe;
   const etage2 = h + 2.7;
   const stairPosition = d.treppenPosition ?? 'vorn-rechts';
@@ -154,19 +162,21 @@ const Model = () => {
     if (stairPosition === 'vorn-links-quer' || stairPosition === 'vorn-rechts-quer') {
       // Platzsparend: Podest vor der Balkonecke, Treppe läuft parallel zur Front zur Mitte hin abwärts.
       const s = stairPosition === 'vorn-links-quer' ? -1 : 1;
-      const lx = s * (d.breite / 2 - landingDepth / 2);
-      const lz = d.tiefe / 2 + stairWidth / 2;
+      const layout = compactStairLayout(d.breite, d.tiefe, stairWidth, landingDepth, s);
       return {
-        stair: [s * (d.breite / 2 - landingDepth), 0, lz] as [number, number, number],
+        stair: [layout.stairX, 0, layout.centerZ] as [number, number, number],
         rotation: [0, (-s * Math.PI) / 2, 0] as [number, number, number],
-        landing: [lx, h, lz] as [number, number, number],
-        landingSize: [landingDepth, 0.16, stairWidth] as [number, number, number],
+        landing: [layout.x, h, layout.landingZ] as [number, number, number],
+        landingSize: [landingDepth, 0.16, layout.landingSpan] as [number, number, number],
         landingRails: [
-          { pos: [s * (d.breite / 2), h, lz], len: stairWidth, rot: Math.PI / 2 },
-          { pos: [lx, h, d.tiefe / 2 + stairWidth], len: landingDepth, rot: 0 },
+          { pos: [s * d.breite / 2, h, layout.landingZ], len: layout.landingSpan, rot: Math.PI / 2 },
+          { pos: [layout.x, h, layout.outerRailZ], len: landingDepth, rot: 0 },
+          // Protect the extended access deck and join the inner stair rail to the balcony opening.
+          { pos: [layout.stairX, h, (d.tiefe / 2 + layout.innerRailZ) / 2], len: layout.innerRailZ - d.tiefe / 2, rot: Math.PI / 2 },
         ] as Rail[],
       };
     }
+
     const dir = stairPosition === 'seitlich-links' ? -1 : 1;
     // Podest hinten (wandseitig) neben dem Balkon, genau so breit wie die Treppe.
     const sideX = dir * (d.breite / 2 + landingDepth / 2);
@@ -185,6 +195,37 @@ const Model = () => {
 
 
 
+  const handrailEdges = useMemo(() => {
+    const edges: RailEdge[] = [];
+    const addRail = (rail: LayoutRail, baseHeight: number) => {
+      const dx = Math.cos(rail.rot) * rail.len / 2;
+      const dz = -Math.sin(rail.rot) * rail.len / 2;
+      edges.push([
+        [rail.pos[0] - dx, baseHeight + 1.1, rail.pos[2] - dz],
+        [rail.pos[0] + dx, baseHeight + 1.1, rail.pos[2] + dz],
+      ]);
+    };
+    balconyRails(d.breite, d.tiefe, d.treppe === 'erweitert' ? stairPosition : undefined,
+      stairPosition.endsWith('-quer') ? landingDepth : stairWidth).forEach((rail) => addRail(rail, h));
+    if (d.etagen === 2) balconyRails(d.breite, d.tiefe).forEach((rail) => addRail(rail, etage2));
+    if (d.treppe === 'erweitert') {
+      stairLayout.landingRails.forEach((rail) => addRail(rail, h));
+      const rise = h + TOP_GAP_TO_PLATFORM;
+      const run = Math.max(2, Math.round(rise / 0.18)) * 0.29;
+      const rotation = stairLayout.rotation[1];
+      const transform = (x: number, y: number, z: number): RailPoint => [
+        stairLayout.stair[0] + Math.cos(rotation) * x + Math.sin(rotation) * z,
+        y,
+        stairLayout.stair[2] - Math.sin(rotation) * x + Math.cos(rotation) * z,
+      ];
+      for (const side of [-1, 1]) edges.push([
+        transform(side * stairWidth / 2, h + 1.1, 0),
+        transform(side * stairWidth / 2, h - rise + 1.1, run),
+      ]);
+    }
+    return edges;
+  }, [d.breite, d.tiefe, d.etagen, d.treppe, stairPosition, stairLayout, h, etage2]);
+
   // Nahtlos kachelnde Belagstextur (RepeatWrapping), Kachelung folgt den Maßen
   const floorTexture = useMemo(() => {
     const tex = makeDeckTexture(floor, Math.max(1, Math.round(d.breite)), Math.max(1, Math.round(d.tiefe)));
@@ -201,6 +242,7 @@ const Model = () => {
         <meshStandardMaterial color={wand.color} roughness={0.95} />
       </mesh>
 
+      <HandrailNetwork edges={handrailEdges} color={frame} />
       <Deck width={d.breite} depth={d.tiefe} y={h} steel={steel} floorTexture={floorTexture} />
       <Railing
         width={d.breite}
@@ -286,11 +328,13 @@ const Model = () => {
             dekor={gel}
               frameColor={frame}
               color={floor}
+              handrail={false}
               position={r.pos}
               rotation={[0, r.rot, 0]}
             />
           ))}
           <Staircase
+            handrail={false}
             platformHeight={h}
             width={stairWidth}
             stepColor={floor}

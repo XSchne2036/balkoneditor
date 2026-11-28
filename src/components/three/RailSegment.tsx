@@ -21,6 +21,8 @@ export interface RailSegmentProps {
   dekor?: GelaenderDekor;
   position?: [number, number, number];
   rotation?: [number, number, number];
+  /** Connected runs are rendered together by HandrailNetwork. */
+  handrail?: boolean;
 }
 
 const DekorPanel = ({
@@ -86,6 +88,7 @@ export const RailSegment = ({
   dekor,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
+  handrail = true,
 }: RailSegmentProps) => {
   const h = height;
   const tan = Math.tan(slope);
@@ -116,10 +119,10 @@ export const RailSegment = ({
   return (
     <group position={position} rotation={rotation}>
       {/* Handlauf */}
-      <mesh position={[0, h, 0]} rotation={[0, 0, slope]} castShadow>
-        <boxGeometry args={[railLen, 0.06, 0.06]} />
+      {handrail && <mesh position={[0, h, 0]} rotation={[0, 0, slope + Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.03, 0.03, railLen, 16]} />
         <meshStandardMaterial color={frameColor} metalness={0.7} roughness={0.35} />
-      </mesh>
+      </mesh>}
 
       {/* Pfosten */}
       {Array.from({ length: posts }).map((_, p) => {

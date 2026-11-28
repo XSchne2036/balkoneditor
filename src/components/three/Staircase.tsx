@@ -31,6 +31,7 @@ export interface StaircaseProps {
   railDekor?: GelaenderDekor;
   position?: [number, number, number];
   rotation?: [number, number, number];
+  handrail?: boolean;
 }
 
 /**
@@ -51,6 +52,7 @@ export const Staircase = ({
   railDekor,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
+  handrail = true,
 }: StaircaseProps) => {
 
   // Podesthöhe inkl. 5 mm Zuschlag, damit die oberste Stufe das Podest berührt
@@ -136,7 +138,8 @@ export const Staircase = ({
           frameColor={railFrameColor ?? steelColor}
           dekor={railDekor}
           color={stepColor}
-          position={[(sx * (width + stringer.thickness)) / 2, totalRise / 2, run / 2]}
+          handrail={handrail}
+          position={[(sx * width) / 2, platformHeight - totalRise / 2, run / 2]}
           rotation={[0, -Math.PI / 2, 0]}
         />
       ))}
