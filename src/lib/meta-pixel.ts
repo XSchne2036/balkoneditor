@@ -34,7 +34,7 @@ export async function trackPageView() {
 /** Follows consent changes in this and other tabs. */
 export function watchPixelConsent(onGrant: () => void) {
   return onConsentChange(() => {
-    if (readChoice('advertising') === 'granted' && navigator.globalPrivacyControl !== true) onGrant();
+    if (readChoice('advertising') === 'granted' && (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl !== true) onGrant();
     else if (loaded) window.fbq?.('consent', 'revoke');
   });
 }
