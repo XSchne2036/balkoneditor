@@ -10,6 +10,8 @@ import MrErmin from "./pages/MrErmin";
 import ConfiguratorPage from "./pages/Configurator";
 import AdminPage from "./pages/Admin";
 import NotFound from "./pages/NotFound";
+import Datenschutz from "./pages/Datenschutz";
+import CookieConsent from "./components/consent/CookieConsent";
 
 
 const queryClient = new QueryClient();
@@ -29,9 +31,11 @@ const App = () => {
 
           <Route path="/c/:manufacturer/:preset" element={<ConfiguratorPage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/datenschutz" element={<Datenschutz />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <CookieConsent />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
