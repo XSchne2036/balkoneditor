@@ -5,3 +5,4 @@
 - Render connected handrails as merged, rounded tube paths through `HandrailNetwork` in both configurators so corners and stair transitions cannot accumulate exposed pipe ends.
 - Keep UI translations in a shared dictionary and language store, separate from configuration IDs and geometry, so changing language never changes the configured balcony.
 - Resolve saved language before country information; use browser region only as a documented fallback and never treat language or timezone as confirmed geolocation.
+- Gate every ad/analytics tag (e.g. Meta Pixel in `src/lib/meta-pixel.ts`) on `canTrack` from `src/lib/consent.ts`; the single banner lives in `CookieConsent` so consent is never bypassed.
