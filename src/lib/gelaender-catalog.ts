@@ -36,6 +36,7 @@ const parseCatalog = (input: unknown): GelaenderDefinition[] => {
     return [{
       id,
       name,
+      nameEn: optionalString(value.nameEn),
       art,
       img,
       textureUrl: optionalString(value.textureUrl),

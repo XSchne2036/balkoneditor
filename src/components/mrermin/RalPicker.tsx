@@ -1,3 +1,4 @@
+import { useTranslation } from '@/lib/i18n';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,10 +19,11 @@ interface Props {
 }
 
 export const RalPicker = ({ value, onChange, allowFeuerverzinkt = true }: Props) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const list = RAL_FARBEN.filter(
-    (r) => `${r.code} ${r.name}`.toLowerCase().includes(q.toLowerCase())
+    (r) => `${r.code} ${t(r.name)} ${t(r.name)}`.toLowerCase().includes(q.toLowerCase())
   );
 
   return (
@@ -36,12 +38,11 @@ export const RalPicker = ({ value, onChange, allowFeuerverzinkt = true }: Props)
                 ? 'border-brand-petrol bg-brand-petrol text-white'
                 : 'border-border bg-surface text-foreground hover:border-brand-petrol'
             }`}
-          >
-            Feuerverzinkt
-          </button>
+          >{t('Feuerverzinkt')}</button>
         )}
         {RAL_QUICK.map((code) => {
-          const c = RAL_FARBEN.find((r) => r.code === code)!;
+          const c = RAL_FARBEN.find((r) => r.code === code);
+          if (!c) return null;
           return (
             <button
               key={code}
@@ -57,25 +58,23 @@ export const RalPicker = ({ value, onChange, allowFeuerverzinkt = true }: Props)
                 className="h-3.5 w-3.5 rounded-full border border-border"
                 style={{ backgroundColor: c.hex }}
               />
-              RAL {c.code} {c.name}
+              RAL {c.code} {t(c.name)}
             </button>
           );
         })}
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button variant="outline" size="sm" className="rounded-full">
-              Mehr
-            </Button>
+            <Button variant="outline" size="sm" className="rounded-full">{t('Mehr')}</Button>
           </DialogTrigger>
           <DialogContent className="max-h-[80vh] overflow-y-auto sm:max-w-lg">
             <DialogHeader>
-              <DialogTitle className="uppercase tracking-widest">RAL-Sonderfarben</DialogTitle>
+              <DialogTitle className="uppercase tracking-widest">{t('RAL-Sonderfarben')}</DialogTitle>
             </DialogHeader>
             <Input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="RAL-Code oder Name suchen"
-              aria-label="RAL-Farbe suchen"
+              placeholder={t('RAL-Code oder Name suchen')}
+              aria-label={t('RAL-Farbe suchen')}
             />
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {list.map((r) => (
@@ -96,7 +95,7 @@ export const RalPicker = ({ value, onChange, allowFeuerverzinkt = true }: Props)
                   />
                   <span>
                     <span className="block font-semibold tabular-nums">RAL {r.code}</span>
-                    <span className="block text-muted-foreground">{r.name}</span>
+                    <span className="block text-muted-foreground">{t(r.name)}</span>
                   </span>
                   {value === r.code && <Check className="ml-auto h-4 w-4 text-brand-petrol" />}
                 </button>

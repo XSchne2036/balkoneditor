@@ -19,3 +19,11 @@ Der Konfigurator lädt nach dem Start zusätzliche Geländer aus `public/config/
 Alternativ oder zusätzlich kann `VITE_GELAENDER_API_URL` auf einen HTTPS-Endpunkt zeigen. Er muss dasselbe JSON-Format mit CORS-Freigabe liefern. Einträge der API überschreiben gleichnamige Einträge aus der lokalen JSON-Datei.
 
 Für Alublech werden dieselben Preisregeln wie für die übrigen Alublech-Geländer verwendet. Individuelle Preislogik ist nicht Teil des externen Dekorformats.
+
+## Zweisprachige Geländernamen
+
+`name` enthält den deutschen Namen; das optionale Feld `nameEn` den englischen Namen. Beide werden in Auswahl, Übersicht und E-Mail-Anfrage verwendet. Ohne `nameEn` bleibt bei eigenen Kundeneinträgen der ursprüngliche Name erhalten.
+
+```json
+{ "id": "kunde-001", "name": "Aluminium Holzdekor", "nameEn": "Wood-effect aluminium", "art": "alublech", "img": "/uploads/kunde/vorschau.png" }
+```

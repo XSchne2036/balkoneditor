@@ -1,3 +1,4 @@
+import { useTranslation } from '@/lib/i18n';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -11,6 +12,7 @@ import { AlertCircle, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const ConfiguratorPage = () => {
+  const { t } = useTranslation();
   const { manufacturer: manufacturerSlug, preset: presetId } = useParams<{
     manufacturer: string;
     preset: string;
@@ -18,7 +20,7 @@ const ConfiguratorPage = () => {
 
   const [activePreset, setActivePreset] = useState<Preset | null>(null);
   const [manufacturerName, setManufacturerName] = useState<string>('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ key: string; params?: Record<string, string> } | null>(null);
 
   // State mit Defaults - wird durch Preset überschrieben
   const [width, setWidth] = useState(3);
@@ -35,19 +37,19 @@ const ConfiguratorPage = () => {
   // Lade Manufacturer und Preset beim Mount
   useEffect(() => {
     if (!manufacturerSlug || !presetId) {
-      setError('Ungültige URL: Manufacturer und Preset erforderlich');
+      setError({ key: 'Ungültige URL: Manufacturer und Preset erforderlich' });
       return;
     }
 
     const manufacturer = getManufacturer(manufacturerSlug);
     if (!manufacturer) {
-      setError(`Balkonbauer "${manufacturerSlug}" nicht gefunden`);
+      setError({ key: 'Balkonbauer "{name}" nicht gefunden', params: { name: manufacturerSlug } });
       return;
     }
 
     const preset = getPreset(presetId);
     if (!preset || preset.manufacturerId !== manufacturer.id) {
-      setError(`Produktlinie "${presetId}" nicht gefunden oder gehört nicht zu ${manufacturer.name}`);
+      setError({ key: 'Produktlinie "{preset}" nicht gefunden oder gehört nicht zu {manufacturer}', params: { preset: presetId, manufacturer: manufacturer.name } });
       return;
     }
 
@@ -83,13 +85,11 @@ const ConfiguratorPage = () => {
       <div className="flex items-center justify-center h-screen w-screen bg-background">
         <div className="text-center space-y-4 p-8">
           <AlertCircle className="h-16 w-16 text-destructive mx-auto" />
-          <h1 className="text-2xl font-bold text-foreground">Konfigurationsfehler</h1>
-          <p className="text-muted-foreground">{error}</p>
+          <h1 className="text-2xl font-bold text-foreground">{t('Konfigurationsfehler')}</h1>
+          <p className="text-muted-foreground">{t(error.key, error.params)}</p>
           <Button asChild>
             <Link to="/">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Zur Startseite
-            </Link>
+              <ArrowLeft className="h-4 w-4 mr-2" />{t('Zur Startseite')}</Link>
           </Button>
         </div>
       </div>
@@ -102,15 +102,15 @@ const ConfiguratorPage = () => {
       <div className="flex items-center justify-center h-screen w-screen bg-background">
         <div className="text-center space-y-4">
           <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full mx-auto" />
-          <p className="text-muted-foreground">Konfiguration wird geladen...</p>
+          <p className="text-muted-foreground">{t('Konfiguration wird geladen...')}</p>
         </div>
       </div>
     );
   }
 
   const pageUrl = `https://balkoneditor.lovable.app/c/${manufacturerSlug}/${presetId}`;
-  const pageTitle = `${activePreset.name} — ${manufacturerName} | balkoneditor`;
-  const pageDesc = `${activePreset.description ?? activePreset.name} von ${manufacturerName} als interaktives 3D-Modell konfigurieren.`;
+  const pageTitle = `${t(activePreset.name)} — ${manufacturerName} | balkoneditor`;
+  const pageDesc = t('{product} von {manufacturer} als interaktives 3D-Modell konfigurieren.', { product: t(activePreset.description ?? activePreset.name), manufacturer: manufacturerName });
 
   return (
     <div className="flex flex-col lg:flex-row h-screen w-screen overflow-hidden bg-background">
@@ -155,16 +155,15 @@ const ConfiguratorPage = () => {
 
         {/* Canvas overlay info */}
         <div className="absolute bottom-4 left-4 text-xs text-muted-foreground font-mono bg-card/80 backdrop-blur-sm px-3 py-2 rounded-md border border-border">
-          <span className="text-primary">●</span> Ziehen zum Drehen • Scrollen zum Zoomen • Rechtsklick zum Verschieben
-        </div>
+          <span className="text-primary">●</span>{t('Ziehen zum Drehen • Scrollen zum Zoomen • Rechtsklick zum Verschieben')}</div>
 
         {/* Title overlay */}
         <div className="absolute top-4 left-4">
           <p className="text-xs text-muted-foreground mb-1">{manufacturerName}</p>
           <h1 className="text-xl lg:text-2xl font-bold text-foreground">
-            {activePreset.name}
+            {t(activePreset.name)}
           </h1>
-          <p className="text-xs text-muted-foreground mt-1">{activePreset.description}</p>
+          <p className="text-xs text-muted-foreground mt-1">{t(activePreset.description ?? '')}</p>
         </div>
 
         {/* Back link */}
@@ -172,9 +171,7 @@ const ConfiguratorPage = () => {
           to="/"
           className="absolute top-4 right-4 text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
         >
-          <ArrowLeft className="h-3 w-3" />
-          Übersicht
-        </Link>
+          <ArrowLeft className="h-3 w-3" />{t('Übersicht')}</Link>
       </div>
 
       {/* Control Panel */}

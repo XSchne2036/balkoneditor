@@ -1,3 +1,4 @@
+import { useTranslation } from '@/lib/i18n';
 import { useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -11,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 const Index = () => {
+  const { t } = useTranslation();
   const [width, setWidth] = useState(3);
   const [depth, setDepth] = useState(1.5);
   const [platformHeight, setPlatformHeight] = useState(2.5);
@@ -37,11 +39,11 @@ const Index = () => {
   return (
     <div className="flex flex-col lg:flex-row h-screen w-screen overflow-hidden bg-background">
       <Helmet>
-        <title>balkoneditor — 3D-Balkon-Konfigurator in Echtzeit</title>
-        <meta name="description" content="Interaktiver 3D-Balkon-Konfigurator: Maße, Bodenbelag, Geländer und Gestell in Echtzeit anpassen und visualisieren." />
+        <title>{t('balkoneditor — 3D-Balkon-Konfigurator in Echtzeit')}</title>
+        <meta name="description" content={t('Interaktiver 3D-Balkon-Konfigurator: Maße, Bodenbelag, Geländer und Gestell in Echtzeit anpassen und visualisieren.')} />
         <link rel="canonical" href="https://balkoneditor.lovable.app/" />
-        <meta property="og:title" content="balkoneditor — 3D-Balkon-Konfigurator in Echtzeit" />
-        <meta property="og:description" content="Interaktiver 3D-Balkon-Konfigurator für Balkonbauer im DACH-Raum." />
+        <meta property="og:title" content={t('balkoneditor — 3D-Balkon-Konfigurator in Echtzeit')} />
+        <meta property="og:description" content={t('Interaktiver 3D-Balkon-Konfigurator für Balkonbauer im DACH-Raum.')} />
         <meta property="og:url" content="https://balkoneditor.lovable.app/" />
       </Helmet>
       {/* 3D Canvas */}
@@ -60,15 +62,14 @@ const Index = () => {
 
         {/* Canvas overlay info */}
         <div className="absolute bottom-4 left-4 text-xs text-muted-foreground font-mono bg-card/80 backdrop-blur-sm px-3 py-2 rounded-md border border-border">
-          <span className="text-primary">●</span> Ziehen zum Drehen • Scrollen zum Zoomen • Rechtsklick zum Verschieben
-        </div>
+          <span className="text-primary">●</span>{t('Ziehen zum Drehen • Scrollen zum Zoomen • Rechtsklick zum Verschieben')}</div>
 
         {/* Title overlay */}
         <div className="absolute top-4 left-4">
           <h1 className="text-xl lg:text-2xl font-bold text-foreground">
-            Balkon-<span className="text-gradient">Konfigurator</span>
+            {t('Balkon-Konfigurator')}
           </h1>
-          <p className="text-xs text-muted-foreground mt-1">Echtzeit 3D-Modell</p>
+          <p className="text-xs text-muted-foreground mt-1">{t('Echtzeit 3D-Modell')}</p>
         </div>
 
         {/* Admin link */}
@@ -106,12 +107,8 @@ const Index = () => {
         {/* Manufacturer Presets Section */}
         <div className="mt-6 pt-6 border-t border-border space-y-4">
           <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-            <Building2 className="h-4 w-4" />
-            Balkonbauer-Konfigurationen
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Wähle einen Balkonbauer für spezifische Produktlinien:
-          </p>
+            <Building2 className="h-4 w-4" />{t('Balkonbauer-Konfigurationen')}</h3>
+          <p className="text-xs text-muted-foreground">{t('Wähle einen Balkonbauer für spezifische Produktlinien:')}</p>
           <div className="space-y-3">
             {manufacturers.map((manufacturer) => {
               const presets = getPresetsForManufacturer(manufacturer.slug);
@@ -122,15 +119,15 @@ const Index = () => {
                   </CardHeader>
                   <CardContent className="px-3 pb-3 pt-0">
                     <div className="space-y-1">
-                      {presets.map((preset) => (
+                      {presets.filter((preset) => preset !== null).map((preset) => (
                         <Link
-                          key={preset!.id}
-                          to={`/c/${manufacturer.slug}/${preset!.id}`}
+                          key={preset.id}
+                          to={`/c/${manufacturer.slug}/${preset.id}`}
                           className="flex items-center justify-between p-2 rounded-md text-xs hover:bg-primary/10 transition-colors group"
                         >
                           <div>
-                            <div className="font-medium">{preset!.name}</div>
-                            <div className="text-muted-foreground">{preset!.description}</div>
+                            <div className="font-medium">{t(preset.name)}</div>
+                            <div className="text-muted-foreground">{t(preset.description ?? '')}</div>
                           </div>
                           <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                         </Link>

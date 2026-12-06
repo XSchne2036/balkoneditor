@@ -1,3 +1,5 @@
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useTranslation } from '@/lib/i18n';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -37,7 +39,9 @@ interface ParameterControlProps {
   onChange: (value: number) => void;
 }
 
-const ParameterControl = ({ label, value, min, max, step, unit, icon, onChange }: ParameterControlProps) => (
+const ParameterControl = ({ label, value, min, max, step, unit, icon, onChange }: ParameterControlProps) => {
+  const { locale } = useTranslation();
+  return (
   <div className="space-y-3">
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
@@ -45,7 +49,7 @@ const ParameterControl = ({ label, value, min, max, step, unit, icon, onChange }
         <span className="control-label !mb-0">{label}</span>
       </div>
       <span className="control-value">
-        {value.toFixed(2)} {unit}
+        {value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {unit}
       </span>
     </div>
     <Slider
@@ -58,7 +62,8 @@ const ParameterControl = ({ label, value, min, max, step, unit, icon, onChange }
       aria-label={`${label} in ${unit}`}
     />
   </div>
-);
+  );
+};
 
 const PLATFORM_MATERIAL_LABELS: Record<PlatformMaterial, string> = {
   douglasie: 'Douglasie (Holz)',
@@ -97,6 +102,7 @@ export const ControlPanel = ({
   onResetCamera,
   preset,
 }: ControlPanelProps) => {
+  const { t, locale } = useTranslation();
   // Helper: Filtere Optionen basierend auf Preset
   const filterByPreset = <T extends string | number>(
     allOptions: T[],
@@ -130,25 +136,24 @@ export const ControlPanel = ({
   );
   return (
     <div className="control-panel space-y-6 animate-fade-in">
+      <div className="flex justify-end"><LanguageSwitcher /></div>
       <div className="flex items-center justify-between border-b border-border pb-4">
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Balkon-Parameter</h2>
-          <p className="text-xs text-muted-foreground mt-1">Maße in Echtzeit anpassen</p>
+          <h2 className="text-lg font-semibold text-foreground">{t('Balkon-Parameter')}</h2>
+          <p className="text-xs text-muted-foreground mt-1">{t('Maße in Echtzeit anpassen')}</p>
         </div>
         <Button
           variant="outline"
           size="sm"
           onClick={onResetCamera}
-          className="gap-2"
+          className="gap-2 h-auto whitespace-normal"
         >
-          <RotateCcw className="h-4 w-4" />
-          Ansicht zurücksetzen
-        </Button>
+          <RotateCcw className="h-4 w-4" />{t('Ansicht zurücksetzen')}</Button>
       </div>
 
       <div className="space-y-5">
         <ParameterControl
-          label="Plattformbreite"
+          label={t('Plattformbreite')}
           value={width}
           min={limits.width.min}
           max={limits.width.max}
@@ -159,7 +164,7 @@ export const ControlPanel = ({
         />
 
         <ParameterControl
-          label="Plattformtiefe"
+          label={t('Plattformtiefe')}
           value={depth}
           min={limits.depth.min}
           max={limits.depth.max}
@@ -170,7 +175,7 @@ export const ControlPanel = ({
         />
 
         <ParameterControl
-          label="Plattformhöhe"
+          label={t('Plattformhöhe')}
           value={platformHeight}
           min={limits.platformHeight.min}
           max={limits.platformHeight.max}
@@ -181,7 +186,7 @@ export const ControlPanel = ({
         />
 
         <ParameterControl
-          label="Geländerhöhe"
+          label={t('Geländerhöhe')}
           value={railingHeight}
           min={limits.railingHeight.min}
           max={limits.railingHeight.max}
@@ -195,7 +200,7 @@ export const ControlPanel = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-primary"><Columns className="h-4 w-4" /></span>
-            <span className="control-label !mb-0">Anzahl Stützen</span>
+            <span className="control-label !mb-0">{t('Anzahl Stützen')}</span>
           </div>
           <Select
             value={String(supportCount)}
@@ -206,16 +211,16 @@ export const ControlPanel = ({
             </SelectTrigger>
             <SelectContent className="bg-background border-border">
               {availableSupportCounts.includes(2) && (
-                <SelectItem value="2">2 Stützen (nur vorne)</SelectItem>
+                <SelectItem value="2">{t('2 Stützen (nur vorne)')}</SelectItem>
               )}
               {availableSupportCounts.includes(3) && (
-                <SelectItem value="3">3 Stützen (nur vorne)</SelectItem>
+                <SelectItem value="3">{t('3 Stützen (nur vorne)')}</SelectItem>
               )}
               {availableSupportCounts.includes(4) && (
-                <SelectItem value="4">4 Stützen (vorne + hinten)</SelectItem>
+                <SelectItem value="4">{t('4 Stützen (vorne + hinten)')}</SelectItem>
               )}
               {availableSupportCounts.includes(6) && (
-                <SelectItem value="6">6 Stützen (vorne + hinten)</SelectItem>
+                <SelectItem value="6">{t('6 Stützen (vorne + hinten)')}</SelectItem>
               )}
             </SelectContent>
           </Select>
@@ -225,7 +230,7 @@ export const ControlPanel = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-primary"><Palette className="h-4 w-4" /></span>
-            <span className="control-label !mb-0">Bodenbelag</span>
+            <span className="control-label !mb-0">{t('Bodenbelag')}</span>
           </div>
           <Select
             value={platformMaterial}
@@ -237,7 +242,7 @@ export const ControlPanel = ({
             <SelectContent className="bg-background border-border">
               {availablePlatformMaterials.map((key) => (
                 <SelectItem key={key} value={key}>
-                  {PLATFORM_MATERIAL_LABELS[key]}
+                  {t(PLATFORM_MATERIAL_LABELS[key])}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -248,7 +253,7 @@ export const ControlPanel = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-primary"><Shield className="h-4 w-4" /></span>
-            <span className="control-label !mb-0">Geländerart</span>
+            <span className="control-label !mb-0">{t('Geländerart')}</span>
           </div>
           <Select
             value={railingStyle}
@@ -260,7 +265,7 @@ export const ControlPanel = ({
             <SelectContent className="bg-background border-border">
               {availableRailingStyles.map((key) => (
                 <SelectItem key={key} value={key}>
-                  {RAILING_STYLE_LABELS[key]}
+                  {t(RAILING_STYLE_LABELS[key])}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -271,7 +276,7 @@ export const ControlPanel = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-primary"><Wrench className="h-4 w-4" /></span>
-            <span className="control-label !mb-0">Gestell</span>
+            <span className="control-label !mb-0">{t('Gestell')}</span>
           </div>
           <Select
             value={frameMaterial}
@@ -283,7 +288,7 @@ export const ControlPanel = ({
             <SelectContent className="bg-background border-border">
               {availableFrameMaterials.map((key) => (
                 <SelectItem key={key} value={key}>
-                  {FRAME_MATERIAL_LABELS[key]}
+                  {t(FRAME_MATERIAL_LABELS[key])}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -294,12 +299,12 @@ export const ControlPanel = ({
       <div className="pt-4 border-t border-border">
         <div className="grid grid-cols-2 gap-4 text-xs text-muted-foreground font-mono">
           <div>
-            <span className="block text-foreground/60">Gesamthöhe</span>
-            <span className="text-foreground">{(platformHeight + railingHeight).toFixed(2)} m</span>
+            <span className="block text-foreground/60">{t('Gesamthöhe')}</span>
+            <span className="text-foreground">{(platformHeight + railingHeight).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m</span>
           </div>
           <div>
-            <span className="block text-foreground/60">Grundfläche</span>
-            <span className="text-foreground">{(width * depth).toFixed(2)} m²</span>
+            <span className="block text-foreground/60">{t('Grundfläche')}</span>
+            <span className="text-foreground">{(width * depth).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m²</span>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from '@/lib/i18n';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, ContactShadows, Environment } from '@react-three/drei';
 import { EffectComposer, Bloom, DepthOfField, Vignette } from '@react-three/postprocessing';
@@ -365,6 +366,7 @@ const Effects = () => (
 );
 
 export const Stage3D = () => {
+  const { t } = useTranslation();
   const anim = useConfigurator((s) => s.data.montageAnimation);
   const reduced =
     typeof window !== 'undefined' &&
@@ -372,7 +374,7 @@ export const Stage3D = () => {
   const speed = { aus: 0, langsam: 0.4, normal: 1, schnell: 2.2 }[anim];
 
   return (
-    <div className="h-full w-full bg-background" role="region" aria-label="3D-Vorschau des Balkons">
+    <div className="h-full w-full bg-background" role="region" aria-label={t('3D-Vorschau des Balkons')}>
       <Canvas
         shadows={{ type: THREE.PCFSoftShadowMap }}
         dpr={[1, 2]}

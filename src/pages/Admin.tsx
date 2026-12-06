@@ -1,3 +1,5 @@
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useTranslation } from '@/lib/i18n';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getAllManufacturers, getAllPresets, manufacturerConfig } from '@/data/manufacturers';
@@ -37,6 +39,7 @@ const FRAME_LABELS: Record<FrameMaterial, string> = {
 };
 
 const AdminPage = () => {
+  const { t } = useTranslation();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   const [selectedManufacturer, setSelectedManufacturer] = useState<string | null>(null);
@@ -50,7 +53,7 @@ const AdminPage = () => {
     if (password === ADMIN_PASSWORD) {
       setIsAuthenticated(true);
     } else {
-      alert('Falsches Passwort');
+      alert(t('Falsches Passwort'));
     }
   };
 
@@ -80,32 +83,27 @@ const AdminPage = () => {
       <div className="flex items-center justify-center h-screen w-screen bg-background">
         <Card className="w-full max-w-sm">
           <CardHeader>
+            <div className="flex justify-end"><LanguageSwitcher /></div>
             <CardTitle className="flex items-center gap-2">
-              <Settings className="h-5 w-5" />
-              Admin-Zugang
-            </CardTitle>
-            <CardDescription>Passwort eingeben um fortzufahren</CardDescription>
+              <Settings className="h-5 w-5" />{t('Admin-Zugang')}</CardTitle>
+            <CardDescription>{t('Passwort eingeben um fortzufahren')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="password">Passwort</Label>
+              <Label htmlFor="password">{t('Passwort')}</Label>
               <Input
                 id="password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-                placeholder="Admin-Passwort"
+                placeholder={t('Admin-Passwort')}
               />
             </div>
-            <Button onClick={handleLogin} className="w-full">
-              Anmelden
-            </Button>
+            <Button onClick={handleLogin} className="w-full">{t('Anmelden')}</Button>
             <Button variant="ghost" asChild className="w-full">
               <Link to="/">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Zurück
-              </Link>
+                <ArrowLeft className="h-4 w-4 mr-2" />{t('Zurück')}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -120,18 +118,13 @@ const AdminPage = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <Settings className="h-6 w-6" />
-              Admin-Bereich
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Balkonbauer und Presets verwalten
-            </p>
+              <Settings className="h-6 w-6" />{t('Admin-Bereich')}</h1>
+            <p className="text-muted-foreground text-sm mt-1">{t('Balkonbauer und Presets verwalten')}</p>
           </div>
+          <LanguageSwitcher />
           <Button variant="outline" asChild>
             <Link to="/">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Zurück
-            </Link>
+              <ArrowLeft className="h-4 w-4 mr-2" />{t('Zurück')}</Link>
           </Button>
         </div>
 
@@ -140,9 +133,7 @@ const AdminPage = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Building2 className="h-5 w-5" />
-                Balkonbauer
-              </CardTitle>
+                <Building2 className="h-5 w-5" />{t('Balkonbauer')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {manufacturers.map((m) => (
@@ -161,17 +152,13 @@ const AdminPage = () => {
                 >
                   <div className="font-medium">{m.name}</div>
                   <div className="text-xs text-muted-foreground">
-                    {m.presets.length} Produktlinie(n)
+                    {m.presets.length} {t('Produktlinie(n)')}
                   </div>
                 </button>
               ))}
               <Button variant="outline" className="w-full mt-4" disabled>
-                <Plus className="h-4 w-4 mr-2" />
-                Neuer Balkonbauer
-              </Button>
-              <p className="text-xs text-muted-foreground text-center">
-                (Wird in Zukunft über Datenbank gesteuert)
-              </p>
+                <Plus className="h-4 w-4 mr-2" />{t('Neuer Balkonbauer')}</Button>
+              <p className="text-xs text-muted-foreground text-center">{t('(Wird in Zukunft über Datenbank gesteuert)')}</p>
             </CardContent>
           </Card>
 
@@ -179,9 +166,7 @@ const AdminPage = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Layers className="h-5 w-5" />
-                Produktlinien
-              </CardTitle>
+                <Layers className="h-5 w-5" />{t('Produktlinien')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {selectedManufacturer ? (
@@ -198,21 +183,17 @@ const AdminPage = () => {
                             : 'border-border hover:border-primary/50'
                         }`}
                       >
-                        <div className="font-medium">{p.name}</div>
-                        <div className="text-xs text-muted-foreground">{p.description}</div>
+                        <div className="font-medium">{t(p.name)}</div>
+                        <div className="text-xs text-muted-foreground">{t(p.description ?? '')}</div>
                       </button>
                     ))}
                   <div className="flex gap-2 mt-4">
                     <Button variant="outline" className="flex-1" disabled>
-                      <Plus className="h-4 w-4 mr-2" />
-                      Neues Preset
-                    </Button>
+                      <Plus className="h-4 w-4 mr-2" />{t('Neues Preset')}</Button>
                   </div>
                 </>
               ) : (
-                <p className="text-muted-foreground text-sm text-center py-8">
-                  Wähle zuerst einen Balkonbauer
-                </p>
+                <p className="text-muted-foreground text-sm text-center py-8">{t('Wähle zuerst einen Balkonbauer')}</p>
               )}
             </CardContent>
           </Card>
@@ -221,9 +202,7 @@ const AdminPage = () => {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
-                <Settings className="h-5 w-5" />
-                Preset bearbeiten
-              </CardTitle>
+                <Settings className="h-5 w-5" />{t('Preset bearbeiten')}</CardTitle>
             </CardHeader>
             <CardContent>
               {editingPreset ? (
@@ -240,7 +219,7 @@ const AdminPage = () => {
                       />
                     </div>
                     <div>
-                      <Label>Beschreibung</Label>
+                      <Label>{t('Beschreibung')}</Label>
                       <Input
                         value={editingPreset.description || ''}
                         onChange={(e) =>
@@ -252,7 +231,7 @@ const AdminPage = () => {
 
                   {/* Allowed Support Counts */}
                   <div className="space-y-2">
-                    <Label>Erlaubte Stützenanzahl</Label>
+                    <Label>{t('Erlaubte Stützenanzahl')}</Label>
                     <div className="flex flex-wrap gap-2">
                       {SUPPORT_COUNTS.map((count) => (
                         <label key={count} className="flex items-center gap-2 cursor-pointer">
@@ -278,7 +257,7 @@ const AdminPage = () => {
 
                   {/* Allowed Platform Materials */}
                   <div className="space-y-2">
-                    <Label>Erlaubte Bodenbeläge</Label>
+                    <Label>{t('Erlaubte Bodenbeläge')}</Label>
                     <div className="space-y-1">
                       {PLATFORM_MATERIALS.map((mat) => (
                         <label key={mat} className="flex items-center gap-2 cursor-pointer">
@@ -296,7 +275,7 @@ const AdminPage = () => {
                               )
                             }
                           />
-                          <span className="text-sm">{PLATFORM_LABELS[mat]}</span>
+                          <span className="text-sm">{t(PLATFORM_LABELS[mat])}</span>
                         </label>
                       ))}
                     </div>
@@ -304,7 +283,7 @@ const AdminPage = () => {
 
                   {/* Allowed Railing Styles */}
                   <div className="space-y-2">
-                    <Label>Erlaubte Geländerarten</Label>
+                    <Label>{t('Erlaubte Geländerarten')}</Label>
                     <div className="space-y-1">
                       {RAILING_STYLES.map((style) => (
                         <label key={style} className="flex items-center gap-2 cursor-pointer">
@@ -322,7 +301,7 @@ const AdminPage = () => {
                               )
                             }
                           />
-                          <span className="text-sm">{RAILING_LABELS[style]}</span>
+                          <span className="text-sm">{t(RAILING_LABELS[style])}</span>
                         </label>
                       ))}
                     </div>
@@ -330,7 +309,7 @@ const AdminPage = () => {
 
                   {/* Allowed Frame Materials */}
                   <div className="space-y-2">
-                    <Label>Erlaubte Gestell-Materialien</Label>
+                    <Label>{t('Erlaubte Gestell-Materialien')}</Label>
                     <div className="space-y-1">
                       {FRAME_MATERIALS.map((mat) => (
                         <label key={mat} className="flex items-center gap-2 cursor-pointer">
@@ -348,7 +327,7 @@ const AdminPage = () => {
                               )
                             }
                           />
-                          <span className="text-sm">{FRAME_LABELS[mat]}</span>
+                          <span className="text-sm">{t(FRAME_LABELS[mat])}</span>
                         </label>
                       ))}
                     </div>
@@ -357,24 +336,16 @@ const AdminPage = () => {
                   {/* Actions */}
                   <div className="flex gap-2 pt-4 border-t">
                     <Button className="flex-1" disabled>
-                      <Save className="h-4 w-4 mr-2" />
-                      Speichern
-                    </Button>
+                      <Save className="h-4 w-4 mr-2" />{t('Speichern')}</Button>
                     <Button variant="outline" asChild>
                       <Link to={`/c/${selectedManufacturer}/${selectedPreset}`}>
-                        <Eye className="h-4 w-4 mr-2" />
-                        Vorschau
-                      </Link>
+                        <Eye className="h-4 w-4 mr-2" />{t('Vorschau')}</Link>
                     </Button>
                   </div>
-                  <p className="text-xs text-muted-foreground text-center">
-                    Speichern wird in Zukunft über Datenbank gesteuert
-                  </p>
+                  <p className="text-xs text-muted-foreground text-center">{t('Speichern wird in Zukunft über Datenbank gesteuert')}</p>
                 </div>
               ) : (
-                <p className="text-muted-foreground text-sm text-center py-8">
-                  Wähle ein Preset zum Bearbeiten
-                </p>
+                <p className="text-muted-foreground text-sm text-center py-8">{t('Wähle ein Preset zum Bearbeiten')}</p>
               )}
             </CardContent>
           </Card>
@@ -383,7 +354,7 @@ const AdminPage = () => {
         {/* Quick Links */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Schnellzugriff - Konfigurator-Links</CardTitle>
+            <CardTitle className="text-lg">{t('Schnellzugriff - Konfigurator-Links')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -396,7 +367,7 @@ const AdminPage = () => {
                     className="p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-primary/5 transition-colors"
                   >
                     <div className="text-xs text-muted-foreground">{manufacturer?.name}</div>
-                    <div className="font-medium">{p.name}</div>
+                    <div className="font-medium">{t(p.name)}</div>
                   </Link>
                 );
               })}

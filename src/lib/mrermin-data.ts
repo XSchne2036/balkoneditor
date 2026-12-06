@@ -1,3 +1,4 @@
+import { currentLocale } from './i18n';
 export type BelagTyp = 'wpc' | 'alu' | 'feinstein';
 export type WpcProfil = 'hohl' | 'voll';
 export type WpcOberflaeche = 'matt' | 'unbehandelt' | 'gebuerstet';
@@ -103,6 +104,7 @@ export interface GelaenderDekor {
 export interface GelaenderDefinition extends GelaenderDekor {
   id: GelaenderId;
   name: string;
+  nameEn?: string;
   art: GelaenderArt;
   img: string;
 }
@@ -195,6 +197,6 @@ export const EXTRAS: { id: ExtraKey; name: string; preis: number; beschreibung: 
 ];
 
 export const eur = (v: number) =>
-  new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(v);
+  new Intl.NumberFormat(currentLocale(), { style: 'currency', currency: 'EUR' }).format(v);
 
-export const meter = (v: number) => `${v.toFixed(2).replace('.', ',')} m`;
+export const meter = (v: number) => `${new Intl.NumberFormat(currentLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)} m`;

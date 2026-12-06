@@ -1,3 +1,5 @@
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useTranslation } from '@/lib/i18n';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { MrErminLogo } from '@/components/mrermin/MrErminLogo';
@@ -9,6 +11,7 @@ import { ThemeToggle } from '@/components/mrermin/ThemeToggle';
 import { useConfigurator } from '@/store/mrermin';
 
 const MrErmin = () => {
+  const { t, language } = useTranslation();
   const [ready, setReady] = useState(false);
   const next = useConfigurator((s) => s.next);
   const prev = useConfigurator((s) => s.prev);
@@ -38,19 +41,25 @@ const MrErmin = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <html lang="de" />
-        <title>Mr. Ermin Balkon-Konfigurator — 3D Balkon planen</title>
+        <html lang={language} />
+        <title>{t('Mr. Ermin Balkon-Konfigurator — 3D Balkon planen')}</title>
         <meta
           name="description"
-          content="Planen Sie Ihren Balkon in 3D bei Mr. Ermin: Maße, Bodenbelag, Geländer, RAL-Farbe und Zusatzleistungen mit Live-Preis inkl. MwSt."
+          content={t('Planen Sie Ihren Balkon in 3D bei Mr. Ermin: Maße, Bodenbelag, Geländer, RAL-Farbe und Zusatzleistungen mit Live-Preis inkl. MwSt.')}
         />
+        <meta property="og:title" content={t('Mr. Ermin Balkon-Konfigurator — 3D Balkon planen')} />
+        <meta property="og:description" content={t('Planen Sie Ihren Balkon in 3D bei Mr. Ermin: Maße, Bodenbelag, Geländer, RAL-Farbe und Zusatzleistungen mit Live-Preis inkl. MwSt.')} />
+        <meta property="og:locale" content={language === 'de' ? 'de_DE' : 'en_GB'} />
+        <meta name="twitter:title" content={t('Mr. Ermin Balkon-Konfigurator — 3D Balkon planen')} />
+        <meta name="twitter:description" content={t('Planen Sie Ihren Balkon in 3D bei Mr. Ermin: Maße, Bodenbelag, Geländer, RAL-Farbe und Zusatzleistungen mit Live-Preis inkl. MwSt.')} />
       </Helmet>
 
       {!ready && <LoaderScreen />}
 
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3 lg:px-6">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-surface px-4 py-3 lg:px-6">
         <MrErminLogo />
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           <SummarySheet />
         </div>
