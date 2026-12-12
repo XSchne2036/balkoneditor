@@ -4,6 +4,7 @@ import { BalconyModel, type PlatformMaterial, type RailingStyle, type FrameMater
 import { Suspense, useRef, useEffect } from 'react';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
+import { WebGLGuard } from './three/WebGLGuard';
 
 interface SceneProps {
   width: number;
@@ -94,6 +95,7 @@ export const Scene = ({ width, depth, platformHeight, railingHeight, supportCoun
   }, [onControlsRef]);
 
   return (
+    <WebGLGuard>
     <Canvas
       shadows
       camera={{
@@ -132,5 +134,6 @@ export const Scene = ({ width, depth, platformHeight, railingHeight, supportCoun
         target={[0, 1.5, 0]}
       />
     </Canvas>
+    </WebGLGuard>
   );
 };

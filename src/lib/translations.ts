@@ -88,6 +88,7 @@ export const english: Record<string, string> = {
   'Doppelter Handlauf': 'Double handrail', 'Rundstäbe': 'Round bars', 'PU-Lackiert': 'PU-coated', 'Speichern': 'Save', 'Vorschau': 'Preview',
   'Speichern wird in Zukunft über Datenbank gesteuert': 'Database-backed saving coming in the future', 'Wähle ein Preset zum Bearbeiten': 'Select a preset to edit',
   'Schnellzugriff - Konfigurator-Links': 'Quick access — configurator links', 'Seite nicht gefunden': 'Page not found',
+  'Die 3D-Vorschau kann in diesem Browser nicht angezeigt werden. Bitte Hardwarebeschleunigung aktivieren oder die Seite neu laden.': 'The 3D preview cannot be shown in this browser. Please enable hardware acceleration or reload the page.',
 };
 
 export function translate(text: string, language: 'de' | 'en', params: Record<string, string | number> = {}): string {

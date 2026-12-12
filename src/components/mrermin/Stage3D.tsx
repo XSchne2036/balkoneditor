@@ -13,6 +13,7 @@ import { HandrailNetwork } from '@/components/three/HandrailNetwork';
 import { compactStairLayout } from '@/lib/stair-clearance';
 import type { RailEdge, RailPoint } from '@/lib/handrail-path';
 import { RailSegment } from '@/components/three/RailSegment';
+import { WebGLGuard } from '@/components/three/WebGLGuard';
 
 
 const steelColor = (oberflaeche: string) => {
@@ -375,6 +376,7 @@ export const Stage3D = () => {
 
   return (
     <div className="h-full w-full bg-background" role="region" aria-label={t('3D-Vorschau des Balkons')}>
+      <WebGLGuard>
       <Canvas
         shadows={{ type: THREE.PCFSoftShadowMap }}
         dpr={[1, 2]}
@@ -421,6 +423,7 @@ export const Stage3D = () => {
           target={[0, 2, 0]}
         />
       </Canvas>
+      </WebGLGuard>
     </div>
   );
 };
