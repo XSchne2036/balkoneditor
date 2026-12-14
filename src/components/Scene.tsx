@@ -1,10 +1,13 @@
+import { Three, cleanThreeComponent } from '@/components/three/ThreeElements';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Grid } from '@react-three/drei';
+import { OrbitControls as OrbitControlsBase, Grid as GridBase } from '@react-three/drei';
 import { BalconyModel, type PlatformMaterial, type RailingStyle, type FrameMaterial } from './BalconyModel';
 import { Suspense, useRef, useEffect } from 'react';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import { WebGLGuard } from './three/WebGLGuard';
+const OrbitControls = cleanThreeComponent(OrbitControlsBase);
+const Grid = cleanThreeComponent(GridBase);
 
 interface SceneProps {
   width: number;
@@ -33,8 +36,8 @@ const SceneContent = ({ width, depth, platformHeight, railingHeight, supportCoun
   return (
     <>
       {/* Lighting */}
-      <ambientLight intensity={0.6} />
-      <directionalLight
+      <Three.ambientLight intensity={0.6} />
+      <Three.directionalLight
         position={[10, 15, 10]}
         intensity={1.2}
         castShadow
@@ -45,8 +48,8 @@ const SceneContent = ({ width, depth, platformHeight, railingHeight, supportCoun
         shadow-camera-top={10}
         shadow-camera-bottom={-10}
       />
-      <directionalLight position={[-5, 8, -5]} intensity={0.4} />
-      <hemisphereLight args={[0x87ceeb, 0x362d1f, 0.3]} />
+      <Three.directionalLight position={[-5, 8, -5]} intensity={0.4} />
+      <Three.hemisphereLight args={[0x87ceeb, 0x362d1f, 0.3]} />
 
       {/* Ground grid */}
       <Grid
@@ -65,10 +68,10 @@ const SceneContent = ({ width, depth, platformHeight, railingHeight, supportCoun
       />
 
       {/* Ground plane for shadows */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
-        <planeGeometry args={[50, 50]} />
-        <meshStandardMaterial color="#1a1d24" />
-      </mesh>
+      <Three.mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
+        <Three.planeGeometry args={[50, 50]} />
+        <Three.meshStandardMaterial color="#1a1d24" />
+      </Three.mesh>
 
       {/* Balcony model */}
       <BalconyModel
@@ -108,7 +111,7 @@ export const Scene = ({ width, depth, platformHeight, railingHeight, supportCoun
       className="canvas-container"
       style={{ background: '#12151a' }}
     >
-      <fog attach="fog" args={['#12151a', 15, 30]} />
+      <Three.fog attach="fog" args={['#12151a', 15, 30]} />
       
       <Suspense fallback={null}>
         <SceneContent

@@ -1,3 +1,4 @@
+import { Three } from '@/components/three/ThreeElements';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { RailSegment, type RailArt } from '@/components/three/RailSegment';
@@ -106,17 +107,17 @@ export const Staircase = ({
   const angle = Math.atan2(totalRise, run);
 
   return (
-    <group position={position} rotation={rotation}>
+    <Three.group position={position} rotation={rotation}>
       {/* Stufen */}
       {stepPositions.map(([y, z], i) => (
-        <mesh key={`step-${i}`} position={[0, y, z]} material={stepMat} castShadow receiveShadow>
-          <boxGeometry args={[width, stepThickness, tread]} />
-        </mesh>
+        <Three.mesh key={`step-${i}`} position={[0, y, z]} material={stepMat} castShadow receiveShadow>
+          <Three.boxGeometry args={[width, stepThickness, tread]} />
+        </Three.mesh>
       ))}
 
       {/* Stahl-Wangen links/rechts — Oberkante bündig mit den Stufenkanten */}
       {[-1, 1].map((sx) => (
-        <mesh
+        <Three.mesh
           key={`stringer-${sx}`}
           geometry={stringer.geo}
           position={[(sx * (width + stringer.thickness)) / 2, 0, 0]}
@@ -143,7 +144,7 @@ export const Staircase = ({
           rotation={[0, -Math.PI / 2, 0]}
         />
       ))}
-    </group>
+    </Three.group>
   );
 
 };

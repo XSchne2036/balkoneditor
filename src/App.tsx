@@ -16,6 +16,10 @@ import SiteLayout from "./components/legal/SiteLayout";
 import CookieConsent from "./components/consent/CookieConsent";
 
 
+import CustomerAuth from './pages/CustomerAuth';
+import ResetPassword from './pages/ResetPassword';
+import { CustomerSession } from './components/customer/CustomerSession';
+
 const queryClient = new QueryClient();
 
 const App = () => {
@@ -27,12 +31,15 @@ const App = () => {
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <CustomerSession>
         <Routes>
           <Route element={<SiteLayout />}>
           <Route path="/" element={<MrErmin />} />
           <Route path="/classic" element={<Index />} />
 
           <Route path="/c/:manufacturer/:preset" element={<ConfiguratorPage />} />
+          <Route path="/anmelden" element={<CustomerAuth />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/datenschutz" element={<Datenschutz />} />
           <Route path="/impressum" element={<LegalPage kind="imprint" />} />
@@ -42,6 +49,7 @@ const App = () => {
           </Route>
         </Routes>
         <CookieConsent />
+      </CustomerSession>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

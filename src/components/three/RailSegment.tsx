@@ -1,3 +1,4 @@
+import { Three } from '@/components/three/ThreeElements';
 import { useEffect, useMemo } from 'react';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -58,8 +59,8 @@ const DekorPanel = ({
   }, [textures, urls, repeatX, repeatY, dekor.textureUrl]);
 
   return (
-    <mesh geometry={geometry} castShadow receiveShadow>
-      <meshStandardMaterial
+    <Three.mesh geometry={geometry} castShadow receiveShadow>
+      <Three.meshStandardMaterial
         color={dekor.color ?? color}
         map={colorTexture}
         alphaMap={alphaTexture}
@@ -69,7 +70,7 @@ const DekorPanel = ({
         roughness={0.38}
         side={THREE.DoubleSide}
       />
-    </mesh>
+    </Three.mesh>
   );
 };
 
@@ -117,28 +118,28 @@ export const RailSegment = ({
   };
 
   return (
-    <group position={position} rotation={rotation}>
+    <Three.group position={position} rotation={rotation}>
       {/* Handlauf */}
-      {handrail && <mesh position={[0, h, 0]} rotation={[0, 0, slope + Math.PI / 2]} castShadow>
-        <cylinderGeometry args={[0.03, 0.03, railLen, 16]} />
-        <meshStandardMaterial color={frameColor} metalness={0.7} roughness={0.35} />
-      </mesh>}
+      {handrail && <Three.mesh position={[0, h, 0]} rotation={[0, 0, slope + Math.PI / 2]} castShadow>
+        <Three.cylinderGeometry args={[0.03, 0.03, railLen, 16]} />
+        <Three.meshStandardMaterial color={frameColor} metalness={0.7} roughness={0.35} />
+      </Three.mesh>}
 
       {/* Pfosten */}
       {Array.from({ length: posts }).map((_, p) => {
         const x = -len / 2 + (len / (posts - 1)) * p;
         return (
-          <mesh key={p} position={[x, baseY(x) + h / 2, 0]} castShadow>
-            <cylinderGeometry args={[0.04, 0.04, h, 12]} />
-            <meshStandardMaterial color={frameColor} metalness={0.7} roughness={0.35} />
-          </mesh>
+          <Three.mesh key={p} position={[x, baseY(x) + h / 2, 0]} castShadow>
+            <Three.cylinderGeometry args={[0.04, 0.04, h, 12]} />
+            <Three.meshStandardMaterial color={frameColor} metalness={0.7} roughness={0.35} />
+          </Three.mesh>
         );
       })}
 
       {/* Füllung — Parallelogramm mit senkrechten Stirnseiten (keine Dreiecke an den Enden) */}
       {art === 'glas' && (
-        <mesh geometry={panelGeo(0.06, h - 0.06)} castShadow>
-          <meshPhysicalMaterial
+        <Three.mesh geometry={panelGeo(0.06, h - 0.06)} castShadow>
+          <Three.meshPhysicalMaterial
             color={id === '005' ? '#e6eef0' : '#dbeaf0'}
             transparent
             opacity={id === '005' ? 0.7 : 0.55}
@@ -152,7 +153,7 @@ export const RailSegment = ({
             envMapIntensity={1.2}
             side={THREE.DoubleSide}
           />
-        </mesh>
+        </Three.mesh>
       )}
 
       {art === 'alublech' && (
@@ -164,38 +165,38 @@ export const RailSegment = ({
             color={color}
           />
         ) : (
-          <mesh geometry={panelGeo(0.06, h - 0.06)}>
-            <meshStandardMaterial color={color} metalness={0.85} roughness={0.3} side={THREE.DoubleSide} />
-          </mesh>
+          <Three.mesh geometry={panelGeo(0.06, h - 0.06)}>
+            <Three.meshStandardMaterial color={color} metalness={0.85} roughness={0.3} side={THREE.DoubleSide} />
+          </Three.mesh>
         )
       )}
 
       {art === 'stahl' && (
         // Keine Flachstahl-Meshes als Rundstäbe recyceln: Sonst bleiben beim
         // Variantenwechsel alte Transformationen und dadurch falsche Abstände bestehen.
-        <group key={`stahl-${id}`}>
+        <Three.group key={`stahl-${id}`}>
           {id === '002'
             ? Array.from({ length: 4 }).map((_, b) => (
-                <mesh key={b} geometry={panelGeo(0.22 + b * 0.28 - 0.025, 0.22 + b * 0.28 + 0.025)}>
-                  <meshStandardMaterial color={frameColor} metalness={0.8} roughness={0.3} side={THREE.DoubleSide} />
-                </mesh>
+                <Three.mesh key={b} geometry={panelGeo(0.22 + b * 0.28 - 0.025, 0.22 + b * 0.28 + 0.025)}>
+                  <Three.meshStandardMaterial color={frameColor} metalness={0.8} roughness={0.3} side={THREE.DoubleSide} />
+                </Three.mesh>
               ))
             : Array.from({ length: barCount }).map((_, b, arr) => {
                 const x = -len / 2 + 0.06 + (b * (len - 0.12)) / (arr.length - 1);
                 return (
-                  <mesh key={b} position={[x, baseY(x) + h / 2, 0]}>
-                    <cylinderGeometry args={[0.012, 0.012, h - 0.12, 8]} />
-                    <meshStandardMaterial
+                  <Three.mesh key={b} position={[x, baseY(x) + h / 2, 0]}>
+                    <Three.cylinderGeometry args={[0.012, 0.012, h - 0.12, 8]} />
+                    <Three.meshStandardMaterial
                       color={id === '003' ? '#d3d8db' : frameColor}
                       metalness={0.9}
                       roughness={id === '003' ? 0.15 : 0.35}
                     />
-                  </mesh>
+                  </Three.mesh>
                 );
               })}
-        </group>
+        </Three.group>
       )}
-    </group>
+    </Three.group>
   );
 };
 

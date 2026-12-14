@@ -1,7 +1,8 @@
+import { Three, cleanThreeComponent } from '@/components/three/ThreeElements';
 import { useTranslation } from '@/lib/i18n';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, ContactShadows, Environment } from '@react-three/drei';
-import { EffectComposer, Bloom, DepthOfField, Vignette } from '@react-three/postprocessing';
+import { OrbitControls as OrbitControlsBase, ContactShadows as ContactShadowsBase, Environment as EnvironmentBase } from '@react-three/drei';
+import { EffectComposer as EffectComposerBase, Bloom as BloomBase, DepthOfField as DepthOfFieldBase, Vignette as VignetteBase } from '@react-three/postprocessing';
 import { Suspense, useMemo, useEffect } from 'react';
 import * as THREE from 'three';
 import { useConfigurator, type ConfigData } from '@/store/mrermin';
@@ -14,6 +15,13 @@ import { compactStairLayout } from '@/lib/stair-clearance';
 import type { RailEdge, RailPoint } from '@/lib/handrail-path';
 import { RailSegment } from '@/components/three/RailSegment';
 import { WebGLGuard } from '@/components/three/WebGLGuard';
+const OrbitControls = cleanThreeComponent(OrbitControlsBase);
+const ContactShadows = cleanThreeComponent(ContactShadowsBase);
+const Environment = cleanThreeComponent(EnvironmentBase);
+const EffectComposer = cleanThreeComponent(EffectComposerBase);
+const Bloom = cleanThreeComponent(BloomBase);
+const DepthOfField = cleanThreeComponent(DepthOfFieldBase);
+const Vignette = cleanThreeComponent(VignetteBase);
 
 
 const steelColor = (oberflaeche: string) => {
@@ -83,7 +91,7 @@ const Railing = ({
 
 
   return (
-    <group position={[0, y, 0]}>
+    <Three.group position={[0, y, 0]}>
       {sides.map((s, i) => (
         <RailSegment
           key={i}
@@ -99,7 +107,7 @@ const Railing = ({
           rotation={[0, s.rot, 0]}
         />
       ))}
-    </group>
+    </Three.group>
   );
 };
 
@@ -117,16 +125,16 @@ const Deck = ({
   steel: string;
   floorTexture: THREE.Texture;
 }) => (
-  <group position={[0, y, 0]}>
-    <mesh castShadow receiveShadow position={[0, -0.09, 0]}>
-      <boxGeometry args={[width, 0.18, depth]} />
-      <meshStandardMaterial color={steel} metalness={0.65} roughness={0.4} />
-    </mesh>
-    <mesh receiveShadow position={[0, 0.011, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[width - 0.04, depth - 0.04]} />
-      <meshStandardMaterial map={floorTexture} roughness={0.75} metalness={0.05} />
-    </mesh>
-  </group>
+  <Three.group position={[0, y, 0]}>
+    <Three.mesh castShadow receiveShadow position={[0, -0.09, 0]}>
+      <Three.boxGeometry args={[width, 0.18, depth]} />
+      <Three.meshStandardMaterial color={steel} metalness={0.65} roughness={0.4} />
+    </Three.mesh>
+    <Three.mesh receiveShadow position={[0, 0.011, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <Three.planeGeometry args={[width - 0.04, depth - 0.04]} />
+      <Three.meshStandardMaterial map={floorTexture} roughness={0.75} metalness={0.05} />
+    </Three.mesh>
+  </Three.group>
 );
 
 const Model = () => {
@@ -237,12 +245,12 @@ const Model = () => {
   useEffect(() => () => floorTexture.dispose(), [floorTexture]);
 
   return (
-    <group position={[0, 0, 0]}>
+    <Three.group position={[0, 0, 0]}>
       {/* Wand-Hintergrund */}
-      <mesh position={[0, 3.2, -d.tiefe / 2 - 0.15]} receiveShadow>
-        <planeGeometry args={[Math.max(8, d.breite * 1.9), Math.max(7, d.podesthoehe + 4)]} />
-        <meshStandardMaterial color={wand.color} roughness={0.95} />
-      </mesh>
+      <Three.mesh position={[0, 3.2, -d.tiefe / 2 - 0.15]} receiveShadow>
+        <Three.planeGeometry args={[Math.max(8, d.breite * 1.9), Math.max(7, d.podesthoehe + 4)]} />
+        <Three.meshStandardMaterial color={wand.color} roughness={0.95} />
+      </Three.mesh>
 
       <HandrailNetwork edges={handrailEdges} color={frame} />
       <Deck width={d.breite} depth={d.tiefe} y={h} steel={steel} floorTexture={floorTexture} />
@@ -279,14 +287,14 @@ const Model = () => {
       {/* Stützen */}
       {d.tragvariante === 'wandseitig'
         ? [-1, 1].map((sx) => (
-            <mesh
+            <Three.mesh
               key={sx}
               position={[(sx * (d.breite - 0.2)) / 2, (d.etagen === 2 ? etage2 : h) / 2, -d.tiefe / 2 + 0.12]}
               castShadow
             >
-              <boxGeometry args={[0.12, d.etagen === 2 ? etage2 : h, 0.12]} />
-              <meshStandardMaterial color={steel} metalness={0.7} roughness={0.4} />
-            </mesh>
+              <Three.boxGeometry args={[0.12, d.etagen === 2 ? etage2 : h, 0.12]} />
+              <Three.meshStandardMaterial color={steel} metalness={0.7} roughness={0.4} />
+            </Three.mesh>
           ))
         : [
             [-1, -1],
@@ -294,7 +302,7 @@ const Model = () => {
             [-1, 1],
             [1, 1],
           ].map(([sx, sz], i) => (
-            <mesh
+            <Three.mesh
               key={i}
               position={[
                 (sx * (d.breite - 0.2)) / 2,
@@ -303,24 +311,24 @@ const Model = () => {
               ]}
               castShadow
             >
-              <boxGeometry args={[0.1, d.etagen === 2 ? etage2 : h, 0.1]} />
-              <meshStandardMaterial color={steel} metalness={0.7} roughness={0.4} />
-            </mesh>
+              <Three.boxGeometry args={[0.1, d.etagen === 2 ? etage2 : h, 0.1]} />
+              <Three.meshStandardMaterial color={steel} metalness={0.7} roughness={0.4} />
+            </Three.mesh>
           ))}
 
       {/* Treppe */}
       {d.treppe === 'erweitert' && (
         <>
-          <group position={stairLayout.landing}>
-            <mesh position={[0, -0.08, 0]} castShadow receiveShadow>
-              <boxGeometry args={stairLayout.landingSize} />
-              <meshStandardMaterial color={steel} metalness={0.7} roughness={0.38} />
-            </mesh>
-            <mesh position={[0, 0.011, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-              <planeGeometry args={[stairLayout.landingSize[0] - 0.04, stairLayout.landingSize[2] - 0.04]} />
-              <meshStandardMaterial map={floorTexture} roughness={0.75} metalness={0.05} />
-            </mesh>
-          </group>
+          <Three.group position={stairLayout.landing}>
+            <Three.mesh position={[0, -0.08, 0]} castShadow receiveShadow>
+              <Three.boxGeometry args={stairLayout.landingSize} />
+              <Three.meshStandardMaterial color={steel} metalness={0.7} roughness={0.38} />
+            </Three.mesh>
+            <Three.mesh position={[0, 0.011, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+              <Three.planeGeometry args={[stairLayout.landingSize[0] - 0.04, stairLayout.landingSize[2] - 0.04]} />
+              <Three.meshStandardMaterial map={floorTexture} roughness={0.75} metalness={0.05} />
+            </Three.mesh>
+          </Three.group>
           {stairLayout.landingRails.map((r, i) => (
             <RailSegment
               key={`landing-rail-${i}`}
@@ -351,7 +359,7 @@ const Model = () => {
 
         </>
       )}
-    </group>
+    </Three.group>
   );
 };
 
@@ -389,8 +397,8 @@ export const Stage3D = () => {
           alpha: true,
         }}
       >
-        <ambientLight intensity={0.35} />
-        <directionalLight
+        <Three.ambientLight intensity={0.35} />
+        <Three.directionalLight
           position={[8, 12, 6]}
           intensity={1.6}
           castShadow
@@ -405,8 +413,8 @@ export const Stage3D = () => {
           shadow-camera-bottom={-15}
         />
         {/* Lichtspots für Bloom-Akzente */}
-        <spotLight position={[-6, 8, 5]} angle={0.5} penumbra={0.8} intensity={40} distance={30} castShadow />
-        <spotLight position={[5, 6, -6]} angle={0.6} penumbra={0.9} intensity={18} distance={30} color="#ffe9c4" />
+        <Three.spotLight position={[-6, 8, 5]} angle={0.5} penumbra={0.8} intensity={40} distance={30} castShadow />
+        <Three.spotLight position={[5, 6, -6]} angle={0.6} penumbra={0.9} intensity={18} distance={30} color="#ffe9c4" />
         <Suspense fallback={null}>
           <Model />
           {/* 4K HDR Environment */}

@@ -1,3 +1,4 @@
+import { Three } from '@/components/three/ThreeElements';
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { HandrailNetwork } from '@/components/three/HandrailNetwork';
@@ -176,39 +177,39 @@ export const BalconyModel = ({
   const hasBars = railingStyle === 'bars';
 
   return (
-    <group>
+    <Three.group>
       {/* Platform */}
-      <mesh
+      <Three.mesh
         position={[0, platformHeight - platformThickness / 2, 0]}
         material={platformMat}
         castShadow
         receiveShadow
       >
-        <boxGeometry args={[width, platformThickness, depth]} />
-      </mesh>
+        <Three.boxGeometry args={[width, platformThickness, depth]} />
+      </Three.mesh>
 
       {/* Support beams - dynamic count and positioning */}
       {supportPositions.map((pos, index) => (
-        <mesh
+        <Three.mesh
           key={`support-${index}`}
           position={[pos.x, platformHeight / 2, pos.z]}
           material={frameMat}
           castShadow
         >
-          <boxGeometry args={[supportBeamSize, platformHeight, supportBeamSize]} />
-        </mesh>
+          <Three.boxGeometry args={[supportBeamSize, platformHeight, supportBeamSize]} />
+        </Three.mesh>
       ))}
 
       {/* Railing posts */}
       {railingPosts.map((post, index) => (
-        <mesh
+        <Three.mesh
           key={`post-${index}`}
           position={[post.x, platformHeight + railingHeight / 2, post.z]}
           material={steelMat}
           castShadow
         >
-          <cylinderGeometry args={[railingPostRadius, railingPostRadius, railingHeight, 8]} />
-        </mesh>
+          <Three.cylinderGeometry args={[railingPostRadius, railingPostRadius, railingHeight, 8]} />
+        </Three.mesh>
       ))}
 
       <HandrailNetwork edges={handrailEdges} color={`#${STEEL_MATERIAL.color.toString(16)}`} />
@@ -217,70 +218,70 @@ export const BalconyModel = ({
       {hasGlass && (
         <>
           {/* Front glass */}
-          <mesh
+          <Three.mesh
             position={[0, platformHeight + railingHeight * 0.45, depth / 2 - 0.01]}
             material={glassMat}
           >
-            <boxGeometry args={[width - 0.1, railingHeight * 0.85, 0.01]} />
-          </mesh>
+            <Three.boxGeometry args={[width - 0.1, railingHeight * 0.85, 0.01]} />
+          </Three.mesh>
           {/* Left glass */}
-          <mesh
+          <Three.mesh
             position={[-width / 2 + 0.01, platformHeight + railingHeight * 0.45, 0]}
             material={glassMat}
           >
-            <boxGeometry args={[0.01, railingHeight * 0.85, depth - 0.1]} />
-          </mesh>
+            <Three.boxGeometry args={[0.01, railingHeight * 0.85, depth - 0.1]} />
+          </Three.mesh>
           {/* Right glass */}
-          <mesh
+          <Three.mesh
             position={[width / 2 - 0.01, platformHeight + railingHeight * 0.45, 0]}
             material={glassMat}
           >
-            <boxGeometry args={[0.01, railingHeight * 0.85, depth - 0.1]} />
-          </mesh>
+            <Three.boxGeometry args={[0.01, railingHeight * 0.85, depth - 0.1]} />
+          </Three.mesh>
         </>
       )}
 
       {/* Vertical bars (Rundstäbe) for bars style */}
       {hasBars && verticalBars.map((bar, index) => (
-        <mesh
+        <Three.mesh
           key={`bar-${index}`}
           position={[bar.x, platformHeight + railingHeight * 0.45, bar.z]}
           material={steelMat}
           castShadow
         >
-          <cylinderGeometry args={[railingBarRadius * 0.8, railingBarRadius * 0.8, railingHeight * 0.85, 6]} />
-        </mesh>
+          <Three.cylinderGeometry args={[railingBarRadius * 0.8, railingBarRadius * 0.8, railingHeight * 0.85, 6]} />
+        </Three.mesh>
       ))}
 
       {/* Bottom rail for bars style */}
       {hasBars && (
         <>
-          <mesh
+          <Three.mesh
             position={[0, platformHeight + 0.05, depth / 2]}
             rotation={[0, 0, Math.PI / 2]}
             material={steelMat}
             castShadow
           >
-            <cylinderGeometry args={[railingBarRadius, railingBarRadius, width, 8]} />
-          </mesh>
-          <mesh
+            <Three.cylinderGeometry args={[railingBarRadius, railingBarRadius, width, 8]} />
+          </Three.mesh>
+          <Three.mesh
             position={[-width / 2, platformHeight + 0.05, 0]}
             rotation={[Math.PI / 2, 0, 0]}
             material={steelMat}
             castShadow
           >
-            <cylinderGeometry args={[railingBarRadius, railingBarRadius, depth, 8]} />
-          </mesh>
-          <mesh
+            <Three.cylinderGeometry args={[railingBarRadius, railingBarRadius, depth, 8]} />
+          </Three.mesh>
+          <Three.mesh
             position={[width / 2, platformHeight + 0.05, 0]}
             rotation={[Math.PI / 2, 0, 0]}
             material={steelMat}
             castShadow
           >
-            <cylinderGeometry args={[railingBarRadius, railingBarRadius, depth, 8]} />
-          </mesh>
+            <Three.cylinderGeometry args={[railingBarRadius, railingBarRadius, depth, 8]} />
+          </Three.mesh>
         </>
       )}
-    </group>
+    </Three.group>
   );
 };

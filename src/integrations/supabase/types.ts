@@ -14,7 +14,76 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      licenses: {
+        Row: {
+          created_at: string
+          embed_key: string
+          environment: string
+          id: string
+          plan: string
+          provider_subscription_id: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          embed_key?: string
+          environment?: string
+          id?: string
+          plan: string
+          provider_subscription_id?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          embed_key?: string
+          environment?: string
+          id?: string
+          plan?: string
+          provider_subscription_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "licenses_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          company_name: string
+          created_at: string
+          id: string
+          logo_path: string | null
+          primary_color: string
+          website: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_name?: string
+          created_at?: string
+          id: string
+          logo_path?: string | null
+          primary_color?: string
+          website?: string
+        }
+        Update: {
+          company_name?: string
+          created_at?: string
+          id?: string
+          logo_path?: string | null
+          primary_color?: string
+          website?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

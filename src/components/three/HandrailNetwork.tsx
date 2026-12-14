@@ -1,3 +1,4 @@
+import { Three } from '@/components/three/ThreeElements';
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { joinRailEdges, roundedRailCurve, type RailEdge } from '@/lib/handrail-path';
@@ -19,15 +20,15 @@ export function HandrailNetwork({ edges, color }: { edges: RailEdge[]; color: st
     };
   }), [edges]);
   useEffect(() => () => rails.forEach((rail) => rail.geometry.dispose()), [rails]);
-  return <group>{rails.map((rail, i) => (
-    <group key={i}>
-      <mesh geometry={rail.geometry} castShadow>
-        <meshStandardMaterial color={color} metalness={0.7} roughness={0.35} />
-      </mesh>
-      {rail.ends.map((end, j) => <mesh key={j} position={end} castShadow>
-        <sphereGeometry args={[HANDRAIL_RADIUS, 16, 12]} />
-        <meshStandardMaterial color={color} metalness={0.7} roughness={0.35} />
-      </mesh>)}
-    </group>
-  ))}</group>;
+  return <Three.group>{rails.map((rail, i) => (
+    <Three.group key={i}>
+      <Three.mesh geometry={rail.geometry} castShadow>
+        <Three.meshStandardMaterial color={color} metalness={0.7} roughness={0.35} />
+      </Three.mesh>
+      {rail.ends.map((end, j) => <Three.mesh key={j} position={end} castShadow>
+        <Three.sphereGeometry args={[HANDRAIL_RADIUS, 16, 12]} />
+        <Three.meshStandardMaterial color={color} metalness={0.7} roughness={0.35} />
+      </Three.mesh>)}
+    </Three.group>
+  ))}</Three.group>;
 }

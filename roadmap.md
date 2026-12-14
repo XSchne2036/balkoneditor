@@ -26,3 +26,14 @@
 - [x] Ständig sichtbare Rechtslinks und eigenständige DE/EN-Rechtsseiten ergänzen
 - [x] Demo-Preise, Lizenzpreise und Datenschutzhinweis im Kontaktformular klar trennen
 - [x] Rechtliche Navigation auf Mobil/Desktop und Cookie-Auswahl prüfen
+
+## SaaS-Ausbau
+- [ ] 3D-Vorschaufehler gezielt beheben und beide Editoren prüfen
+- [ ] Kundenkonto mit Anmeldung, Passwort-Wiederherstellung und dauerhaftem Firmenprofil
+- [ ] Geschützte Logos und persönliche Einbindungsvorschau
+- [ ] Tarifauswahl mit 12 Monaten Mindestlaufzeit; echte PayPal-Bestellung im Testbetrieb
+- [ ] Verlängerung, Kündigung, Support und Nutzungsumfang vom Inhaber bestätigen lassen
+- [ ] Länderpreise: verbindliche Rabattstaffel vom Inhaber bestätigen lassen
+- [ ] PayPal-Live-Verbindung und vollständige Vertragsbedingungen vor Verkaufsfreigabe
+- [ ] Bei Bestellung Ende nach 12 Monaten oder monatliche Fortsetzung zur Kundenwahl anbieten
+- [ ] Support: Antwort innerhalb zwei Tagen, sofern nicht anders vereinbart

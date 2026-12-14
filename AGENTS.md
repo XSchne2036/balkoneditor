@@ -13,3 +13,7 @@
 - Keep permanent legal navigation in SiteLayout around routed pages, reserving its height so mobile editor controls remain accessible.
 - Keep bilingual legal copy in src/lib/legal-content.ts and render it through LegalPage; never duplicate legal texts in editor dialogs.
 - Label public balcony prices as demonstrations independently of software licence pricing; do not change manufacturer tax calculations to match the software provider.
+
+- Render Three.js intrinsic elements through ThreeElements to strip DOM-only preview metadata without modifying geometry or global prototypes.
+- Keep customer profile fields owner-only; license activation is server-owned and public embeds expose only active live-license branding.
+- Keep subscription country prices and minimum term in shared licence rules; never infer billing country from browser language.
