@@ -12,5 +12,5 @@ export const Three = Object.fromEntries(tags.map((tag) => {
 export function cleanThreeComponent<T extends React.ElementType>(Component: T) {
   const Clean = forwardRef<unknown, Record<string, unknown>>((props, ref) => createElement(Component, { ...threeProps(props), ref } as any));
   Clean.displayName = 'CleanThreeComponent';
-  return Clean as React.ComponentType<React.ComponentPropsWithRef<T>>;
+  return Clean as unknown as React.ComponentType<React.ComponentPropsWithRef<T>>;
 }

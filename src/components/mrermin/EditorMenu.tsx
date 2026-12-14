@@ -37,6 +37,8 @@ export function EditorMenu({ onTutorial }: { onTutorial: () => void }) {
       <SheetContent className="w-full max-w-sm overflow-y-auto bg-surface [&>button]:h-11 [&>button]:w-11 [&>button]:flex [&>button]:items-center [&>button]:justify-center pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <SheetHeader className="text-left"><SheetTitle>{t('Menü')}</SheetTitle><SheetDescription>{t('Alles rund um Ihren Balkoneditor.')}</SheetDescription></SheetHeader>
         <nav aria-label={t('Menü')} className="mt-8 space-y-2">
+          <Button asChild variant="outline" className="min-h-12 w-full justify-start"><Link to="/kunden">{t('Kundenbereich')}</Link></Button>
+          <Button asChild variant="outline" className="min-h-12 w-full justify-start"><Link to="/lizenz">{t('Tarife & Bestellung')}</Link></Button>
           <Button variant="secondary" className="h-auto min-h-14 w-full justify-start gap-3 whitespace-normal text-left" onClick={() => show('embed')}><Code2 className="h-5 w-5 shrink-0" />{t('Für Hersteller: Editor einbinden')}</Button>
           <Button variant="ghost" className="min-h-12 w-full justify-start gap-3" onClick={() => { setMenu(false); onTutorial(); }}><CircleHelp className="h-5 w-5" />{t('Tutorial & Hilfe')}</Button>
         </nav>

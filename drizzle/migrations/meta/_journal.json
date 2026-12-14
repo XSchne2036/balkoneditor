@@ -8,6 +8,13 @@
       "when": 1797217709187,
       "tag": "0000_customer_profiles_and_licenses",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797218105452,
+      "tag": "0001_license_checkout_choices",
+      "breakpoints": true
     }
   ]
 }

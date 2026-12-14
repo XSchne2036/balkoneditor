@@ -16,6 +16,9 @@ import SiteLayout from "./components/legal/SiteLayout";
 import CookieConsent from "./components/consent/CookieConsent";
 
 
+import LicenseOrder from './pages/LicenseOrder';
+import CustomerDashboard from './pages/CustomerDashboard';
+import CustomerPreview from './pages/CustomerPreview';
 import CustomerAuth from './pages/CustomerAuth';
 import ResetPassword from './pages/ResetPassword';
 import { CustomerSession } from './components/customer/CustomerSession';
@@ -38,6 +41,9 @@ const App = () => {
           <Route path="/classic" element={<Index />} />
 
           <Route path="/c/:manufacturer/:preset" element={<ConfiguratorPage />} />
+          <Route path="/lizenz" element={<LicenseOrder />} />
+          <Route path="/kunden" element={<CustomerDashboard />} />
+          <Route path="/kunden/vorschau" element={<CustomerPreview />} />
           <Route path="/anmelden" element={<CustomerAuth />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin" element={<AdminPage />} />

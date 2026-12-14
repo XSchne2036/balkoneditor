@@ -16,33 +16,42 @@ export type Database = {
     Tables: {
       licenses: {
         Row: {
+          approval_url: string | null
+          billing_country: string
           created_at: string
           embed_key: string
           environment: string
           id: string
           plan: string
           provider_subscription_id: string | null
+          renewal: string
           status: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          approval_url?: string | null
+          billing_country?: string
           created_at?: string
           embed_key?: string
           environment?: string
           id?: string
           plan: string
           provider_subscription_id?: string | null
+          renewal?: string
           status?: string
           user_id: string
         }
         Update: {
+          approval_url?: string | null
+          billing_country?: string
           created_at?: string
           embed_key?: string
           environment?: string
           id?: string
           plan?: string
           provider_subscription_id?: string | null
+          renewal?: string
           status?: string
           user_id?: string
         }

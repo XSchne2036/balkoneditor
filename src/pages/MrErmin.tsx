@@ -10,10 +10,10 @@ import { EditorMenu } from '@/components/mrermin/EditorMenu';
 import { EditorTutorial } from '@/components/mrermin/EditorTutorial';
 import { useConfigurator } from '@/store/mrermin';
 
-const MrErmin = () => {
+const MrErmin = ({ branding }: { branding?: { name: string; color: string; logo?: string } }) => {
   const { t, language } = useTranslation();
   const [ready, setReady] = useState(false);
-  const embedded = new URLSearchParams(window.location.search).get('embed') === '1';
+  const embedded = !!branding || new URLSearchParams(window.location.search).get('embed') === '1';
   const [tutorial, setTutorial] = useState(() => {
     if (embedded) return false;
     try { return localStorage.getItem('balkoneditor-tutorial-dismissed') !== '1'; } catch { return true; }
@@ -67,7 +67,7 @@ const MrErmin = () => {
       {!ready && <LoaderScreen />}
 
       <header className="sticky top-0 z-30 flex h-[73px] items-center justify-between gap-2 border-b border-border bg-surface px-3 py-3 lg:px-6">
-        <MrErminLogo />
+        {branding ? <div className="flex min-w-0 items-center gap-2">{branding.logo && <img src={branding.logo} alt={branding.name} className="h-11 w-11 rounded-md object-contain" />}<span className="max-w-40 truncate text-sm font-bold" style={{ color: branding.color }}>{branding.name || t('Firmenprofil')}</span></div> : <MrErminLogo />}
         <div className="flex items-center gap-2">
           <SummarySheet />
           <EditorMenu onTutorial={() => setTutorial(true)} />

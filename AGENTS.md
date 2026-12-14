@@ -17,3 +17,6 @@
 - Render Three.js intrinsic elements through ThreeElements to strip DOM-only preview metadata without modifying geometry or global prototypes.
 - Keep customer profile fields owner-only; license activation is server-owned and public embeds expose only active live-license branding.
 - Keep subscription country prices and minimum term in shared licence rules; never infer billing country from browser language.
+
+- PayPal license checkout is sandbox-only, with server-selected plan IDs and authenticated owner-scoped status checks; no test subscription grants a live embed.
+- CustomerSession validates users with getUser and routes recovery links to the public reset page; all customer reads and writes stay protected by RLS.
