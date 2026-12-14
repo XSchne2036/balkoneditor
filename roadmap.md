@@ -46,3 +46,6 @@
 - [x] Profil, private Logos, Markenfarbe, Domainbestellung und PayPal-Status erneut mit Testkunde prüfen
 - [ ] Persönlichen öffentlichen Embed-Code und Tarif-Preismodulzugriff nach Live-Verbindung und Vertragsfreigabe einschalten
 - [ ] Vollständige PayPal-Bestätigung, Zahlungsereignisse und Kündigungsablauf vor Live-Verkauf prüfen (Testbestellung bisher nicht bezahlt)
+
+## Markenauftritt
+- [x] Sichtbaren Lovable-Anmeldebutton und Anbieterlabel im Cookie-Dialog entfernen, öffentliche Domainverweise auf balkoneditor.de setzen; Datenschutzhinweise korrekt erhalten und Oberfläche prüfen

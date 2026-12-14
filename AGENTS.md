@@ -23,3 +23,5 @@
 
 - Share domain normalization between browser and PayPal handler via the pure license-domains helper; enforce the license domain limit on both server and table.
 - Keep MrErmin as the sole editor; retired /classic and /c/* URLs redirect to /, and the former preset-only /admin redirects to /kunden, so old links cannot revive the rejected preset workflow.
+
+- Keep customer-facing branding limited to Mr.Ermin and balkoneditor.de; retain accurate provider disclosures on privacy pages and platform-managed preview/auth integrations for operation.

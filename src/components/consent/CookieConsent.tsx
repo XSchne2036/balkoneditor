@@ -17,7 +17,7 @@ const TEXT = {
     body: 'Wir zählen Besuche, ohne Sie zu identifizieren. Mit Ihrer Zustimmung messen wir Klicks und nutzen Werbe-Cookies, um die Seite und unsere Werbung zu verbessern.',
     policy: 'Datenschutzerklärung', reject: 'Alle ablehnen', accept: 'Alle akzeptieren', settings: 'Cookie-Einstellungen',
     save: 'Auswahl speichern', necessary: 'Notwendig', always: 'Immer aktiv',
-    analytics: 'Statistik, bereitgestellt von Lovable', advertising: 'Werbung, bereitgestellt von Meta',
+    analytics: 'Besuchsstatistik', advertising: 'Werbung, bereitgestellt von Meta',
     refusal: 'Wir zählen Besuche, ohne Sie zu identifizieren.', gpc: 'Das Datenschutzsignal Ihres Browsers gilt: Statistik und Werbung bleiben aus.',
   },
   en: {
@@ -25,7 +25,7 @@ const TEXT = {
     body: 'We count visits without identifying you. With your consent, we measure clicks and use advertising cookies to improve the site and measure our advertising.',
     policy: 'Privacy policy', reject: 'Reject all', accept: 'Accept all', settings: 'Cookie settings',
     save: 'Save choices', necessary: 'Necessary', always: 'Always on',
-    analytics: 'Analytics, provided by Lovable', advertising: 'Advertising, provided by Meta',
+    analytics: 'Visitor analytics', advertising: 'Advertising, provided by Meta',
     refusal: 'We count visits without identifying you.', gpc: "Your browser's privacy signal applies: analytics and advertising stay off.",
   },
 };
