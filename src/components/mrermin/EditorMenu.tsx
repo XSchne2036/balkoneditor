@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Code2, Menu, CircleHelp, Copy, Check, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Code2, Menu, CircleHelp, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from '@/lib/i18n';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
-type View = 'embed' | 'imprint' | 'terms' | null;
+type View = 'embed' | null;
 const SNIPPET = `<iframe
   src="https://balkoneditor.de/?embed=1"
   title="3D Balcony Editor"
@@ -26,7 +26,7 @@ export function EditorMenu({ onTutorial }: { onTutorial: () => void }) {
   const codeRef = useRef<HTMLTextAreaElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const show = (value: View) => { setMenu(false); setView(value); setCopied(false); setCopyFailed(false); };
-  const title = view === 'embed' ? t('Balkoneditor auf Ihrer Website') : view === 'imprint' ? t('Impressum') : t('AGB & Lizenzhinweise');
+  const title = t('Balkoneditor auf Ihrer Website');
   async function copy() {
     try { await navigator.clipboard.writeText(SNIPPET); setCopied(true); setCopyFailed(false); }
     catch { codeRef.current?.focus(); codeRef.current?.select(); setCopyFailed(true); }
@@ -45,17 +45,17 @@ export function EditorMenu({ onTutorial }: { onTutorial: () => void }) {
           <div className="flex items-center justify-between"><span className="text-sm">{t('Darstellung')}</span><ThemeToggle /></div>
         </div>
         <div className="flex flex-col items-start gap-1">
-          <Button variant="ghost" className="min-h-11" onClick={() => show('imprint')}>{t('Impressum')}</Button>
+          <Button variant="ghost" className="min-h-11" asChild><Link to="/impressum">{t('Impressum')}</Link></Button>
           <Button variant="ghost" className="min-h-11" asChild><Link to="/datenschutz">{t('Datenschutz')}</Link></Button>
-          <Button variant="ghost" className="min-h-11" onClick={() => show('terms')}>{t('AGB & Lizenzhinweise')}</Button>
+          <Button variant="ghost" className="min-h-11" asChild><Link to="/agb">{t('AGB & Lizenzhinweise')}</Link></Button>
           <Button variant="ghost" className="min-h-11" onClick={() => { setMenu(false); window.dispatchEvent(new Event('open-cookie-settings')); }}>{t('Cookie-Einstellungen')}</Button>
         </div>
       </SheetContent>
     </Sheet>
     <Dialog open={view !== null} onOpenChange={(open) => !open && setView(null)}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-xl overflow-y-auto rounded-2xl p-5 sm:p-7 [&>button]:h-11 [&>button]:w-11 [&>button]:right-2 [&>button]:top-2 [&>button]:flex [&>button]:items-center [&>button]:justify-center" onCloseAutoFocus={(e) => { e.preventDefault(); menuButtonRef.current?.focus(); }}>
-        <DialogHeader className="pr-6 text-left"><DialogTitle className="leading-snug">{title}</DialogTitle><DialogDescription>{view === 'embed' ? t('Lizenzieren statt neu entwickeln. Direkt in Ihre Website einbinden.') : t('Informationen zum Anbieter und zur Nutzung.')}</DialogDescription></DialogHeader>
-        {view === 'embed' ? <div className="min-w-0 space-y-5">
+        <DialogHeader className="pr-6 text-left"><DialogTitle className="leading-snug">{title}</DialogTitle><DialogDescription>{t('Lizenzieren statt neu entwickeln. Direkt in Ihre Website einbinden.')}</DialogDescription></DialogHeader>
+        <div className="min-w-0 space-y-5">
           <p className="text-sm text-muted-foreground">{t('Ihre Kunden planen ihren Balkon direkt auf Ihrer Website. Für die Einbindung benötigen Sie keine eigene API: Ein Iframe genügt.')}</p>
           <div className="rounded-xl border border-border bg-muted/40 p-4">
             <div className="mb-3 flex items-center gap-2 text-sm font-semibold"><Code2 className="h-4 w-4" />{t('Demo sofort ausprobieren')}</div>
@@ -70,13 +70,10 @@ export function EditorMenu({ onTutorial }: { onTutorial: () => void }) {
             <div className="rounded-xl border border-border p-3"><p className="text-sm font-semibold">Pro</p><p className="mt-2 text-xl font-bold">129 €<span className="text-xs font-normal text-muted-foreground"> / {t('Monat')}</span></p><p className="mt-1 text-xs text-muted-foreground">{t('Mit Preismodul')}</p></div>
           </div>
           <p className="text-xs text-muted-foreground">{t('Orientierungspreise für Deutschland. Länderpreise, Steuern und Vertragsdetails werden im individuellen Angebot bestätigt. Noch kein Online-Abschluss.')}</p>
-          <Button asChild variant="outline" className="min-h-11 w-full gap-2"><a href="mailto:info@nech.de">{t('Herstellerlizenz anfragen')}<ArrowUpRight className="h-4 w-4" /></a></Button>
-        </div> : view === 'imprint' ? <div className="space-y-4 text-sm">
-          <div><h3 className="font-semibold">nech — Björn Böttjer</h3><p className="mt-1 text-muted-foreground">{t('Kleinunternehmer')}</p></div>
-          <address className="not-italic leading-relaxed">Alte Landstr. 7<br />79774 Albbruck</address>
-          <div className="space-y-2"><p>{t('E-Mail')}: <a href="mailto:info@nech.de" className="underline">info@nech.de</a></p><p>{t('Telefon')}: <a href="tel:+4917641661893" className="underline">+49 176 41661893</a></p></div>
-          <p className="rounded-lg border border-border p-4 text-xs leading-relaxed text-muted-foreground">{t('Anbieterangaben aus nech.de und dem dort veröffentlichten Lebenslauf (Stand Juli 2025). Die Anschrift muss noch als aktuelle Geschäftsanschrift bestätigt werden. Weitere Pflichtangaben werden vor Veröffentlichung geprüft.')}</p>
-        </div> : <div className="space-y-4 text-sm"><ShieldCheck className="h-7 w-7 text-brand-petrol" /><p>{t('Der Balkoneditor wird Herstellern zur Einbindung auf ihrer eigenen Website lizenziert. Die öffentliche Demo ersetzt keine Herstellerlizenz.')}</p><p className="text-muted-foreground">{t('Verbindliche AGB sind noch in Vorbereitung. Preise, Leistungsumfang, Laufzeit, Kündigung, Support und Nutzungsrechte werden vor Vertragsabschluss vereinbart. Diese Hinweise sind keine fertigen AGB.')}</p><p className="text-muted-foreground">{t('Eigene 3D-Modelle und Fertigungsdaten-Export sind geplante Erweiterungen und derzeit nicht Bestandteil der Demo.')}</p></div>}
+          <p className="text-xs text-muted-foreground">{t('Deutschland: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerstatus).')}</p>
+          <Link to="/agb" className="inline-flex min-h-11 items-center text-sm underline">{t('AGB & Lizenzhinweise')}</Link>
+          <Button asChild variant="outline" className="min-h-11 w-full gap-2"><a href="mailto:info@mrermin.de">{t('Herstellerlizenz anfragen')}<ArrowUpRight className="h-4 w-4" /></a></Button>
+        </div>
       </DialogContent>
     </Dialog>
   </>;

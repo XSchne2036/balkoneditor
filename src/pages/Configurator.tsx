@@ -82,7 +82,7 @@ const ConfiguratorPage = () => {
   // Error State
   if (error) {
     return (
-      <div className="flex items-center justify-center h-screen w-screen bg-background">
+      <div className="flex items-center justify-center h-[calc(100dvh-88px-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-44px-env(safe-area-inset-bottom))] w-full bg-background">
         <div className="text-center space-y-4 p-8">
           <AlertCircle className="h-16 w-16 text-destructive mx-auto" />
           <h1 className="text-2xl font-bold text-foreground">{t('Konfigurationsfehler')}</h1>
@@ -99,7 +99,7 @@ const ConfiguratorPage = () => {
   // Loading State
   if (!activePreset) {
     return (
-      <div className="flex items-center justify-center h-screen w-screen bg-background">
+      <div className="flex items-center justify-center h-[calc(100dvh-88px-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-44px-env(safe-area-inset-bottom))] w-full bg-background">
         <div className="text-center space-y-4">
           <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full mx-auto" />
           <p className="text-muted-foreground">{t('Konfiguration wird geladen...')}</p>
@@ -113,7 +113,7 @@ const ConfiguratorPage = () => {
   const pageDesc = t('{product} von {manufacturer} als interaktives 3D-Modell konfigurieren.', { product: t(activePreset.description ?? activePreset.name), manufacturer: manufacturerName });
 
   return (
-    <div className="flex flex-col lg:flex-row h-screen w-screen overflow-hidden bg-background">
+    <div className="flex flex-col lg:flex-row h-[calc(100dvh-88px-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-44px-env(safe-area-inset-bottom))] w-full overflow-hidden bg-background">
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />

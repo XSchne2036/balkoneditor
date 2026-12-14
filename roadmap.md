@@ -17,7 +17,12 @@
 - [x] Schließbare Tutorial-Karte und Wiederaufruf ergänzen
 - [x] Cookie-Banner kompakter gestalten, Einwilligungen unverändert schützen
 - [x] Mobile/Desktop und DE/EN: Menü, Tutorial, Code, Cookie-Auswahl, Preisübersicht und Maße prüfen (320/390/1280 px)
-- [ ] Aktuelle Geschäftsanschrift bestätigen und endgültige AGB liefern (öffentliche Anbieterdaten übernommen; wartet auf Inhaber)
+- [x] Geschäftsanschrift und Softwarelizenz-Geschäft vom Inhaber bestätigen lassen
+- [ ] Verbindliche Vertragsbedingungen/AGB fachlich prüfen lassen (wartet auf bestätigte Laufzeit, Kündigung, Support und Nutzungsrechte)
 - [x] Firmendaten von nech.de und verlinktem Lebenslauf lesen und mit Quellenhinweis ins Impressum übernehmen
 
 - [ ] Bestehenden Vorschaufehler `data-tsd-source` in der 3D-Darstellung separat beheben (nicht Teil der UI-Änderung; Editor-Geometrie unverändert)
+
+- [x] Ständig sichtbare Rechtslinks und eigenständige DE/EN-Rechtsseiten ergänzen
+- [x] Demo-Preise, Lizenzpreise und Datenschutzhinweis im Kontaktformular klar trennen
+- [x] Rechtliche Navigation auf Mobil/Desktop und Cookie-Auswahl prüfen

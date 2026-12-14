@@ -25,14 +25,15 @@ export const SummarySheet = () => {
         >
           <Receipt className="h-4 w-4" aria-hidden="true" />
           <span aria-live="polite" className="tabular-nums whitespace-normal text-right">
-            {t('Gesamtpreis inkl. MwSt.')} · {eur(price.brutto)}
+            {t('Demo-Preis')} · {eur(price.brutto)}
           </span>
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full overflow-y-auto bg-surface sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="uppercase tracking-widest text-brand-petrol">{t('Bestellübersicht')}</SheetTitle>
+          <SheetTitle className="uppercase tracking-widest text-brand-petrol">{t('Demo-Preisübersicht')}</SheetTitle>
         </SheetHeader>
+        <p className="mt-4 rounded-lg border border-border p-3 text-xs leading-relaxed text-muted-foreground">{t('Unverbindliche Balkon-Musterpreise, einschließlich beispielhafter 19 % MwSt. Kein Balkonangebot von Mr.Ermin Deutschland. Softwarelizenzen werden separat angeboten.')}</p>
         <ul className="mt-6 space-y-2 text-sm">
           {price.items.map((i, idx) => (
             <li key={idx} className="flex justify-between gap-4 border-b border-border pb-2">

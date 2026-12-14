@@ -55,13 +55,13 @@ const MrErmin = () => {
         <title>{t('Mr. Ermin Balkon-Konfigurator — 3D Balkon planen')}</title>
         <meta
           name="description"
-          content={t('Planen Sie Ihren Balkon in 3D bei Mr. Ermin: Maße, Bodenbelag, Geländer, RAL-Farbe und Zusatzleistungen mit Live-Preis inkl. MwSt.')}
+          content={t('Balkoneditor von Mr.Ermin Deutschland: interaktive 3D-Demo für Hersteller. Software lizenzieren und auf der eigenen Website einbinden.')}
         />
         <meta property="og:title" content={t('Mr. Ermin Balkon-Konfigurator — 3D Balkon planen')} />
-        <meta property="og:description" content={t('Planen Sie Ihren Balkon in 3D bei Mr. Ermin: Maße, Bodenbelag, Geländer, RAL-Farbe und Zusatzleistungen mit Live-Preis inkl. MwSt.')} />
+        <meta property="og:description" content={t('Balkoneditor von Mr.Ermin Deutschland: interaktive 3D-Demo für Hersteller. Software lizenzieren und auf der eigenen Website einbinden.')} />
         <meta property="og:locale" content={language === 'de' ? 'de_DE' : 'en_GB'} />
         <meta name="twitter:title" content={t('Mr. Ermin Balkon-Konfigurator — 3D Balkon planen')} />
-        <meta name="twitter:description" content={t('Planen Sie Ihren Balkon in 3D bei Mr. Ermin: Maße, Bodenbelag, Geländer, RAL-Farbe und Zusatzleistungen mit Live-Preis inkl. MwSt.')} />
+        <meta name="twitter:description" content={t('Balkoneditor von Mr.Ermin Deutschland: interaktive 3D-Demo für Hersteller. Software lizenzieren und auf der eigenen Website einbinden.')} />
       </Helmet>
 
       {!ready && <LoaderScreen />}
@@ -74,7 +74,7 @@ const MrErmin = () => {
         </div>
       </header>
 
-      <main className="flex flex-col lg:h-[calc(100vh-73px)] lg:flex-row">
+      <main className="flex flex-col lg:h-[calc(100dvh-117px-env(safe-area-inset-bottom))] lg:flex-row">
         <div className="sticky top-[73px] z-10 h-[40vh] w-full bg-background lg:relative lg:top-0 lg:h-full lg:w-[60%]">
           <Stage3D />
           <EditorTutorial open={tutorial} onClose={closeTutorial} onOpen={() => setTutorial(true)} />

@@ -9,3 +9,7 @@
 
 - Keep editor navigation, licensing information and tutorial in DOM-only components outside Stage3D; the embed query hides first-run onboarding, not configuration controls, so host pages retain the same editor.
 - Keep consent redesigns in CookieConsent with existing purpose-specific save/read gates and equal accept/reject controls; presentation changes must not alter tracking permission.
+
+- Keep permanent legal navigation in SiteLayout around routed pages, reserving its height so mobile editor controls remain accessible.
+- Keep bilingual legal copy in src/lib/legal-content.ts and render it through LegalPage; never duplicate legal texts in editor dialogs.
+- Label public balcony prices as demonstrations independently of software licence pricing; do not change manufacturer tax calculations to match the software provider.

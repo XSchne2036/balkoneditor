@@ -1,5 +1,17 @@
 // German source text is the stable translation key. Unknown customer text stays unchanged.
 export const english: Record<string, string> = {
+  "Rechtliche Informationen": "Legal information",
+  "Demo-Preis": "Demo price",
+  "Demo-Preisübersicht": "Demo price summary",
+  "Datenschutzerklärung": "Privacy policy",
+  "Demo-Anfrage": "Demo enquiry",
+  "Deutschland: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerstatus).": "Germany: No VAT is charged under section 19 of the German VAT Act (small-business status).",
+  "Balkoneditor von Mr.Ermin Deutschland: interaktive 3D-Demo für Hersteller. Software lizenzieren und auf der eigenen Website einbinden.": "Balcony editor by Mr.Ermin Deutschland: interactive 3D demo for manufacturers. License the software and embed it on your own website.",
+  "Unverbindliche Balkon-Musterpreise, einschließlich beispielhafter 19 % MwSt. Kein Balkonangebot von Mr.Ermin Deutschland. Softwarelizenzen werden separat angeboten.": "Non-binding sample balcony prices, including illustrative 19% VAT. Not a balcony offer from Mr.Ermin Deutschland. Software licences are offered separately.",
+  "Demo-Anfrage: kein Balkonauftrag. Mr.Ermin Deutschland verkauft Softwarelizenzen, keine Balkone.": "Demo enquiry: not a balcony order. Mr.Ermin Deutschland sells software licences, not balconies.",
+  "Ihr E-Mail-Programm öffnet einen Entwurf. Bitte dort selbst absenden.": "Your email application opens a draft. Please send it from there.",
+  "Ich habe die Datenschutzhinweise zur Anfrage zur Kenntnis genommen.*": "I have read the privacy information for this enquiry.*",
+  "Dies ist eine Demo-Anfrage, kein Balkonauftrag. Beim Absenden öffnet sich Ihr E-Mail-Programm; erst dort wird die Nachricht versendet.": "This is a demo enquiry, not a balcony order. Submitting opens your email application; the message is only sent from there.",
   'Anbieterangaben aus nech.de und dem dort veröffentlichten Lebenslauf (Stand Juli 2025). Die Anschrift muss noch als aktuelle Geschäftsanschrift bestätigt werden. Weitere Pflichtangaben werden vor Veröffentlichung geprüft.': 'Provider details from nech.de and its published CV (July 2025). The address still needs to be confirmed as the current business address. Any further required details will be reviewed before publication.',
   'Kleinunternehmer': 'Small business (German Kleinunternehmer status)',
   "Menü öffnen": "Open menu",

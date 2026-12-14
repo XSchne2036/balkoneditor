@@ -37,7 +37,7 @@ const Index = () => {
   const manufacturers = getAllManufacturers();
 
   return (
-    <div className="flex flex-col lg:flex-row h-screen w-screen overflow-hidden bg-background">
+    <div className="flex flex-col lg:flex-row h-[calc(100dvh-88px-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-44px-env(safe-area-inset-bottom))] w-full overflow-hidden bg-background">
       <Helmet>
         <title>{t('balkoneditor — 3D-Balkon-Konfigurator in Echtzeit')}</title>
         <meta name="description" content={t('Interaktiver 3D-Balkon-Konfigurator: Maße, Bodenbelag, Geländer und Gestell in Echtzeit anpassen und visualisieren.')} />

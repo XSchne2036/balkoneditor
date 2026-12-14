@@ -50,7 +50,7 @@ export default function CookieConsent() {
     return () => window.removeEventListener('open-cookie-settings', show);
   });
 
-  const onPolicy = pathname === POLICY;
+  const onPolicy = [POLICY, '/impressum', '/agb'].includes(pathname);
   useEffect(() => {
     if (!open || !onPolicy || !panelRef.current) { setPanelHeight(0); return; }
     const ro = new ResizeObserver(() => setPanelHeight(panelRef.current?.offsetHeight ?? 0));
@@ -90,9 +90,10 @@ export default function CookieConsent() {
         </div>
       ) : (
         <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          {tx.body}{' '}<Link to={POLICY} className="underline underline-offset-2">{tx.policy}</Link>
+          {tx.body}
         </p>
       )}
+      <div className="flex flex-wrap gap-x-4 text-xs"><Link to={POLICY} className="inline-flex min-h-11 items-center underline underline-offset-2">{tx.policy}</Link><Link to="/impressum" className="inline-flex min-h-11 items-center underline underline-offset-2">{language === 'de' ? 'Impressum' : 'Legal notice'}</Link></div>
       <div className="grid grid-cols-2 gap-2">
         {settings ? (
           <Button className="col-span-2 min-h-11" onClick={saveDraft}>{tx.save}</Button>
@@ -110,7 +111,7 @@ export default function CookieConsent() {
   return (
     <>
       <button type="button" onClick={openSettings}
-        className="fixed bottom-2 left-2 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/95 text-muted-foreground shadow-sm backdrop-blur hover:text-foreground" aria-label={tx.settings} title={tx.settings}>
+        className="fixed bottom-[calc(96px+env(safe-area-inset-bottom))] sm:bottom-[calc(52px+env(safe-area-inset-bottom))] left-2 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/95 text-muted-foreground shadow-sm backdrop-blur hover:text-foreground" aria-label={tx.settings} title={tx.settings}>
         <ShieldCheck className="h-4 w-4" aria-hidden="true" />
       </button>
       {open && onPolicy && (

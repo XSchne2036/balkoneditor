@@ -11,6 +11,8 @@ import ConfiguratorPage from "./pages/Configurator";
 import AdminPage from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import Datenschutz from "./pages/Datenschutz";
+import LegalPage from "./pages/LegalPage";
+import SiteLayout from "./components/legal/SiteLayout";
 import CookieConsent from "./components/consent/CookieConsent";
 
 
@@ -26,14 +28,18 @@ const App = () => {
       <Sonner />
       <BrowserRouter>
         <Routes>
+          <Route element={<SiteLayout />}>
           <Route path="/" element={<MrErmin />} />
           <Route path="/classic" element={<Index />} />
 
           <Route path="/c/:manufacturer/:preset" element={<ConfiguratorPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/datenschutz" element={<Datenschutz />} />
+          <Route path="/impressum" element={<LegalPage kind="imprint" />} />
+          <Route path="/agb" element={<LegalPage kind="terms" />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
+          </Route>
         </Routes>
         <CookieConsent />
       </BrowserRouter>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useTranslation } from '@/lib/i18n';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
@@ -497,6 +498,7 @@ export const StepKontakt = () => {
       'seitlich-links': 'Seitlich links', 'seitlich-rechts': 'Seitlich rechts',
     };
     const lines = [
+      t('Demo-Anfrage: kein Balkonauftrag. Mr.Ermin Deutschland verkauft Softwarelizenzen, keine Balkone.'),
       `${t('Anrede')}: ${t(k.anrede)}`,
       `Name: ${k.vorname} ${k.nachname}`,
       k.firma ? `${t('Firma')}: ${k.firma}` : '',
@@ -527,10 +529,10 @@ export const StepKontakt = () => {
     ].filter(Boolean);
 
     const href = `mailto:info@mrermin.de?subject=${encodeURIComponent(
-      `${t('Balkon-Anfrage')} ${k.vorname} ${k.nachname}`
+      `${t('Demo-Anfrage')} ${k.vorname} ${k.nachname}`
     )}&body=${encodeURIComponent(lines.join('\n'))}`;
     window.location.href = href;
-    toast.success(t('Ihre Anfrage wird an info@mrermin.de gesendet.'));
+    toast.success(t('Ihr E-Mail-Programm öffnet einen Entwurf. Bitte dort selbst absenden.'));
   };
 
   return (
@@ -603,6 +605,7 @@ export const StepKontakt = () => {
         <Label htmlFor="nachricht">{t('Nachricht')}</Label>
         <Textarea id="nachricht" rows={4} value={k.nachricht} onChange={(e) => setKontakt({ nachricht: e.target.value })} />
       </div>
+      <p className="text-xs leading-relaxed text-muted-foreground">{t('Dies ist eine Demo-Anfrage, kein Balkonauftrag. Beim Absenden öffnet sich Ihr E-Mail-Programm; erst dort wird die Nachricht versendet.')} <Link to="/datenschutz" target="_blank" rel="noopener noreferrer" className="underline">{t('Datenschutzerklärung')}</Link></p>
       <div className="flex items-start gap-2">
         <Checkbox
           id="dsgvo"
@@ -610,7 +613,7 @@ export const StepKontakt = () => {
           onCheckedChange={(v) => setKontakt({ dsgvo: Boolean(v) })}
           required
         />
-        <Label htmlFor="dsgvo" className="text-xs font-normal leading-snug text-muted-foreground">{t('Ich stimme der Verarbeitung meiner Daten gemäß DSGVO zu.*')}</Label>
+        <Label htmlFor="dsgvo" className="text-xs font-normal leading-snug text-muted-foreground">{t('Ich habe die Datenschutzhinweise zur Anfrage zur Kenntnis genommen.*')}</Label>
       </div>
       <Button type="submit" disabled={!k.dsgvo} className="w-full bg-brand-petrol hover:bg-brand-petrol-2">{t('Anfrage absenden')}</Button>
       <Button type="button" variant="outline" className="w-full" onClick={reset}>{t('Neue Konfiguration starten')}</Button>
