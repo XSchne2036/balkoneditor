@@ -66,11 +66,13 @@ export function EditorMenu({ onTutorial }: { onTutorial: () => void }) {
             <Button onClick={copy} className="mt-3 min-h-11 w-full gap-2">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{t(copied ? 'Code kopiert' : 'Code kopieren')}</Button>
             <p role="status" className="mt-2 text-xs text-muted-foreground">{copyFailed ? t('Bitte den markierten Code manuell kopieren.') : copied ? t('Jetzt in Ihre Website oder eine HTML-Datei einfügen.') : t('In eine HTML-Datei einfügen und im Browser öffnen – oder in den HTML-Bereich Ihrer Website kopieren.')}</p>
           </div>
-          <div className="space-y-2 text-sm"><h3 className="font-semibold">{t('Demo und Herstellerlizenz')}</h3><p className="text-muted-foreground">{t('Dieser Code zeigt die öffentliche Demo. Eigenes Logo, Firmenfarben und Ihr Sortiment werden im Rahmen Ihrer Herstellerlizenz eingerichtet. Der Kundenbereich ist noch in Vorbereitung.')}</p></div>
+          <div className="space-y-2 text-sm"><h3 className="font-semibold">{t('Demo und Herstellerlizenz')}</h3><p className="text-muted-foreground">{t('Dieser Code zeigt die öffentliche Demo. Eigenes Logo, Firmenfarben und Ihr Sortiment werden im Rahmen Ihrer Herstellerlizenz eingerichtet. Dein Firmenprofil und die Markenvorschau findest du im Kundenbereich. Die Online-Bestellung ist derzeit nur im PayPal-Testbetrieb verfügbar.')}</p></div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-border p-3"><p className="text-sm font-semibold">Standard</p><p className="mt-2 text-xl font-bold">69 €<span className="text-xs font-normal text-muted-foreground"> / {t('Monat')}</span></p><p className="mt-1 text-xs text-muted-foreground">{t('Ohne Preismodul')}</p></div>
             <div className="rounded-xl border border-border p-3"><p className="text-sm font-semibold">Pro</p><p className="mt-2 text-xl font-bold">129 €<span className="text-xs font-normal text-muted-foreground"> / {t('Monat')}</span></p><p className="mt-1 text-xs text-muted-foreground">{t('Mit Preismodul')}</p></div>
           </div>
+          <p className="text-xs text-muted-foreground">{t('Zwölf Monate Mindestlaufzeit bei monatlicher Zahlung. Danach wählst du zwischen Ende und monatlicher Fortsetzung.')}</p>
+          <Button asChild className="min-h-11 w-full"><Link to="/lizenz">{t('Tarife & Bestellung')}</Link></Button>
           <p className="text-xs text-muted-foreground">{t('Orientierungspreise für Deutschland. Länderpreise, Steuern und Vertragsdetails werden im individuellen Angebot bestätigt. Noch kein Online-Abschluss.')}</p>
           <p className="text-xs text-muted-foreground">{t('Deutschland: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerstatus).')}</p>
           <Link to="/agb" className="inline-flex min-h-11 items-center text-sm underline">{t('AGB & Lizenzhinweise')}</Link>

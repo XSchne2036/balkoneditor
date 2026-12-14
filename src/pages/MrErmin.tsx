@@ -37,6 +37,21 @@ const MrErmin = ({ branding }: { branding?: { name: string; color: string; logo?
   }, []);
 
   useEffect(() => {
+    if (!branding?.color || !/^#[0-9a-f]{6}$/i.test(branding.color)) return;
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(branding.color.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
+    const lightness = (max + min) / 2;
+    const saturation = delta ? delta / (1 - Math.abs(2 * lightness - 1)) : 0;
+    const hue = !delta ? 0 : max === r ? ((g - b) / delta + 6) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
+    const value = `${hue * 60} ${saturation * 100}% ${lightness * 100}%`;
+    const style = document.documentElement.style;
+    const keys = ['--brand-petrol', '--brand-petrol-2'];
+    const previous = keys.map((key) => style.getPropertyValue(key));
+    keys.forEach((key) => style.setProperty(key, value));
+    return () => keys.forEach((key, i) => previous[i] ? style.setProperty(key, previous[i]) : style.removeProperty(key));
+  }, [branding?.color]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;

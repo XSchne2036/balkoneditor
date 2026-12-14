@@ -18,22 +18,29 @@
 - [x] Cookie-Banner kompakter gestalten, Einwilligungen unverändert schützen
 - [x] Mobile/Desktop und DE/EN: Menü, Tutorial, Code, Cookie-Auswahl, Preisübersicht und Maße prüfen (320/390/1280 px)
 - [x] Geschäftsanschrift und Softwarelizenz-Geschäft vom Inhaber bestätigen lassen
-- [ ] Verbindliche Vertragsbedingungen/AGB fachlich prüfen lassen (wartet auf bestätigte Laufzeit, Kündigung, Support und Nutzungsrechte)
+- [ ] Verbindliche Vertragsbedingungen/AGB fachlich prüfen lassen (wartet auf Kündigungsfrist, Nutzungsumfang und fachliche Prüfung)
 - [x] Firmendaten von nech.de und verlinktem Lebenslauf lesen und mit Quellenhinweis ins Impressum übernehmen
 
-- [ ] Bestehenden Vorschaufehler `data-tsd-source` in der 3D-Darstellung separat beheben (nicht Teil der UI-Änderung; Editor-Geometrie unverändert)
+- [x] Bestehenden Vorschaufehler `data-tsd-source` in der 3D-Darstellung separat beheben (nicht Teil der UI-Änderung; Editor-Geometrie unverändert)
 
 - [x] Ständig sichtbare Rechtslinks und eigenständige DE/EN-Rechtsseiten ergänzen
 - [x] Demo-Preise, Lizenzpreise und Datenschutzhinweis im Kontaktformular klar trennen
 - [x] Rechtliche Navigation auf Mobil/Desktop und Cookie-Auswahl prüfen
 
 ## SaaS-Ausbau
-- [ ] 3D-Vorschaufehler gezielt beheben und beide Editoren prüfen
-- [ ] Kundenkonto mit Anmeldung, Passwort-Wiederherstellung und dauerhaftem Firmenprofil
-- [ ] Geschützte Logos und persönliche Einbindungsvorschau
-- [ ] Tarifauswahl mit 12 Monaten Mindestlaufzeit; echte PayPal-Bestellung im Testbetrieb
-- [ ] Verlängerung, Kündigung, Support und Nutzungsumfang vom Inhaber bestätigen lassen
-- [ ] Länderpreise: verbindliche Rabattstaffel vom Inhaber bestätigen lassen
+- [x] 3D-Vorschaufehler gezielt beheben und beide Editoren prüfen
+- [x] Kundenkonto und Firmenprofil ergänzen; Kontozugriff, Speichern und Abmelden mit Testkunde prüfen
+- [ ] E-Mail-Bestätigung, Passwort-E-Mail und beide Social-Anmeldungen vollständig mit realen Postfächern/Anbietern prüfen (wartet auf Kontoinhaber)
+- [x] Geschützte Logos und persönliche Einbindungsvorschau
+- [x] Tarifauswahl mit 12 Monaten Mindestlaufzeit; echte PayPal-Bestellung im Testbetrieb
+- [x] Kündigungsfrist und Nutzungsumfang vom Inhaber bestätigen lassen
+- [x] Unverbindlichen Länderpreisvorschlag mit 100 %, 60 % und 35 % ergänzen
+- [ ] Zuordnung der Länder und verbindliche internationale Preise bestätigen lassen
 - [ ] PayPal-Live-Verbindung und vollständige Vertragsbedingungen vor Verkaufsfreigabe
-- [ ] Bei Bestellung Ende nach 12 Monaten oder monatliche Fortsetzung zur Kundenwahl anbieten
-- [ ] Support: Antwort innerhalb zwei Tagen, sofern nicht anders vereinbart
+- [x] Bei Bestellung Ende nach 12 Monaten oder monatliche Fortsetzung zur Kundenwahl anbieten
+- [x] Support: Antwort innerhalb zwei Tagen, sofern nicht anders vereinbart
+- [x] Domainangaben erfassen und serverseitig auf maximal drei Domains pro Lizenz begrenzen
+- [x] Kündigung nach Mindestlaufzeit zum nächsten Monatsende aufnehmen
+- [x] Profil, private Logos, Markenfarbe, Domainbestellung und PayPal-Status erneut mit Testkunde prüfen
+- [ ] Persönlichen öffentlichen Embed-Code und Tarif-Preismodulzugriff nach Live-Verbindung und Vertragsfreigabe einschalten
+- [ ] Vollständige PayPal-Bestätigung, Zahlungsereignisse und Kündigungsablauf vor Live-Verkauf prüfen (Testbestellung bisher nicht bezahlt)

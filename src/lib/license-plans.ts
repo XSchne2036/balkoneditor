@@ -4,3 +4,6 @@ export const LICENSE_PLANS = [
 ] as const;
 export const MINIMUM_TERM_MONTHS = 12;
 export function minimumTotal(monthlyEur: number) { return monthlyEur * MINIMUM_TERM_MONTHS; }
+
+export const PROPOSED_COUNTRY_FACTORS = [1, 0.6, 0.35] as const;
+export const proposedCountryPrice = (monthlyEur: number, factor: number) => Math.round(monthlyEur * factor * 100) / 100;

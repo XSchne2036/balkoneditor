@@ -20,3 +20,5 @@
 
 - PayPal license checkout is sandbox-only, with server-selected plan IDs and authenticated owner-scoped status checks; no test subscription grants a live embed.
 - CustomerSession validates users with getUser and routes recovery links to the public reset page; all customer reads and writes stay protected by RLS.
+
+- Share domain normalization between browser and PayPal handler via the pure license-domains helper; enforce the license domain limit on both server and table.

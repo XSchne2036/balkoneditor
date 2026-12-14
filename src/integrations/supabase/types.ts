@@ -19,6 +19,7 @@ export type Database = {
           approval_url: string | null
           billing_country: string
           created_at: string
+          domains: string[]
           embed_key: string
           environment: string
           id: string
@@ -33,6 +34,7 @@ export type Database = {
           approval_url?: string | null
           billing_country?: string
           created_at?: string
+          domains?: string[]
           embed_key?: string
           environment?: string
           id?: string
@@ -46,6 +48,7 @@ export type Database = {
           approval_url?: string | null
           billing_country?: string
           created_at?: string
+          domains?: string[]
           embed_key?: string
           environment?: string
           id?: string
