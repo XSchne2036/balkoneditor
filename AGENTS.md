@@ -2,7 +2,7 @@
 
 - Keep railing definitions data-driven: built-ins live in `src/lib/mrermin-data.ts`, while runtime entries from `public/config/gelaender.json` and an optional catalog API are merged by `src/lib/gelaender-catalog.ts`, so customers can add finishes without component changes.
 - Compute compact stair clearance and landing extent together in `src/lib/stair-clearance.ts` so moving the handrail never creates a gap in the access deck.
-- Render connected handrails as merged, rounded tube paths through `HandrailNetwork` in both configurators so corners and stair transitions cannot accumulate exposed pipe ends.
+- Render connected handrails as merged, rounded tube paths through `HandrailNetwork` so corners and stair transitions cannot accumulate exposed pipe ends.
 - Keep UI translations in a shared dictionary and language store, separate from configuration IDs and geometry, so changing language never changes the configured balcony.
 - Resolve saved language before country information; use browser region only as a documented fallback and never treat language or timezone as confirmed geolocation.
 - Gate every ad/analytics tag (e.g. Meta Pixel in `src/lib/meta-pixel.ts`) on `canTrack` from `src/lib/consent.ts`; the single banner lives in `CookieConsent` so consent is never bypassed.
@@ -22,3 +22,4 @@
 - CustomerSession validates users with getUser and routes recovery links to the public reset page; all customer reads and writes stay protected by RLS.
 
 - Share domain normalization between browser and PayPal handler via the pure license-domains helper; enforce the license domain limit on both server and table.
+- Keep MrErmin as the sole editor; retired /classic and /c/* URLs redirect to /, and the former preset-only /admin redirects to /kunden, so old links cannot revive the rejected preset workflow.

@@ -72,10 +72,10 @@ To connect a domain, navigate to Project > Settings > Domains and click Connect 
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
 
-## NOVO DACH Balkon-Konfigurator
+## Mr.Ermin Balkon-Konfigurator
 
-Der Konfigurator liegt auf der Route `/` (`src/pages/Novodach.tsx`).
-Der frühere Konfigurator ist weiterhin unter `/classic` erreichbar.
+Der Konfigurator liegt auf der Route `/` (`src/pages/MrErmin.tsx`).
+Der frühere Classic-Editor und die festen Hersteller-Presets wurden entfernt. Alte Links unter `/classic` und `/c/...` führen zur Startseite; `/admin` führt zum Kundenbereich unter `/kunden`.
 
 ### Run
 

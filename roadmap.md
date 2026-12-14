@@ -18,7 +18,7 @@
 - [x] Cookie-Banner kompakter gestalten, Einwilligungen unverändert schützen
 - [x] Mobile/Desktop und DE/EN: Menü, Tutorial, Code, Cookie-Auswahl, Preisübersicht und Maße prüfen (320/390/1280 px)
 - [x] Geschäftsanschrift und Softwarelizenz-Geschäft vom Inhaber bestätigen lassen
-- [ ] Verbindliche Vertragsbedingungen/AGB fachlich prüfen lassen (wartet auf Kündigungsfrist, Nutzungsumfang und fachliche Prüfung)
+- [ ] Verbindliche Vertragsbedingungen/AGB fachlich prüfen lassen (Kündigungsfrist und Domainlimit bestätigt; wartet auf fachliche Prüfung)
 - [x] Firmendaten von nech.de und verlinktem Lebenslauf lesen und mit Quellenhinweis ins Impressum übernehmen
 
 - [x] Bestehenden Vorschaufehler `data-tsd-source` in der 3D-Darstellung separat beheben (nicht Teil der UI-Änderung; Editor-Geometrie unverändert)
@@ -28,6 +28,8 @@
 - [x] Rechtliche Navigation auf Mobil/Desktop und Cookie-Auswahl prüfen
 
 ## SaaS-Ausbau
+- [x] Classic-Editor, feste Hersteller-Presets und alte Preset-Verwaltung entfernen; alte Links und Schrittwechsel im Browser geprüft (3D für diesen Navigationstest deaktiviert)
+- [ ] Eigene Geländer im Kundenbereich hochladen und im persönlichen Editor anbieten (nach Abschluss der zuvor besprochenen Aufgaben; Dateiformate und Darstellung noch klären)
 - [x] 3D-Vorschaufehler gezielt beheben und beide Editoren prüfen
 - [x] Kundenkonto und Firmenprofil ergänzen; Kontozugriff, Speichern und Abmelden mit Testkunde prüfen
 - [ ] E-Mail-Bestätigung, Passwort-E-Mail und beide Social-Anmeldungen vollständig mit realen Postfächern/Anbietern prüfen (wartet auf Kontoinhaber)

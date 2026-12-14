@@ -6,22 +6,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://balkoneditor.lovable.app/c/balkonpro/balkonpro-standard</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://balkoneditor.lovable.app/c/balkonpro/balkonpro-premium</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://balkoneditor.lovable.app/c/terrassenbau/terrassenbau-eco</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://balkoneditor.lovable.app/c/terrassenbau/terrassenbau-glas</loc>
+    <loc>https://balkoneditor.lovable.app/lizenz</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

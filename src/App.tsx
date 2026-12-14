@@ -4,11 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MrErmin from "./pages/MrErmin";
-import ConfiguratorPage from "./pages/Configurator";
-import AdminPage from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import Datenschutz from "./pages/Datenschutz";
 import LegalPage from "./pages/LegalPage";
@@ -38,15 +35,14 @@ const App = () => {
         <Routes>
           <Route element={<SiteLayout />}>
           <Route path="/" element={<MrErmin />} />
-          <Route path="/classic" element={<Index />} />
-
-          <Route path="/c/:manufacturer/:preset" element={<ConfiguratorPage />} />
+          <Route path="/classic" element={<Navigate to="/" replace />} />
+          <Route path="/c/*" element={<Navigate to="/" replace />} />
           <Route path="/lizenz" element={<LicenseOrder />} />
           <Route path="/kunden" element={<CustomerDashboard />} />
           <Route path="/kunden/vorschau" element={<CustomerPreview />} />
           <Route path="/anmelden" element={<CustomerAuth />} />
           <Route path="/reset-password" element={<ResetPassword />} />
-          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin" element={<Navigate to="/kunden" replace />} />
           <Route path="/datenschutz" element={<Datenschutz />} />
           <Route path="/impressum" element={<LegalPage kind="imprint" />} />
           <Route path="/agb" element={<LegalPage kind="terms" />} />
