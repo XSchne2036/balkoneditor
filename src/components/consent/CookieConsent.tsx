@@ -6,6 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { needsAnswer, readChoice, saveChoices, type Purpose } from '@/lib/consent';
 import { trackPageView, watchPixelConsent } from '@/lib/meta-pixel';
 import { useLanguage } from '@/lib/i18n';
+import { ShieldCheck } from 'lucide-react';
 
 const PURPOSES: Purpose[] = ['analytics', 'advertising'];
 const POLICY = '/datenschutz';
@@ -13,7 +14,7 @@ const POLICY = '/datenschutz';
 const TEXT = {
   de: {
     title: 'Ihre Privatsphäre',
-    body: 'Wir zählen Besuche, ohne Sie zu identifizieren. Wenn Sie zustimmen, messen wir auch Klicks und verwenden Werbe-Cookies. Das hilft uns, die Seite zu verbessern und unsere Werbung zu messen.',
+    body: 'Wir zählen Besuche, ohne Sie zu identifizieren. Mit Ihrer Zustimmung messen wir Klicks und nutzen Werbe-Cookies, um die Seite und unsere Werbung zu verbessern.',
     policy: 'Datenschutzerklärung', reject: 'Alle ablehnen', accept: 'Alle akzeptieren', settings: 'Cookie-Einstellungen',
     save: 'Auswahl speichern', necessary: 'Notwendig', always: 'Immer aktiv',
     analytics: 'Statistik, bereitgestellt von Lovable', advertising: 'Werbung, bereitgestellt von Meta',
@@ -21,7 +22,7 @@ const TEXT = {
   },
   en: {
     title: 'Your privacy',
-    body: 'We count visits without identifying you. If you accept, we also measure clicks and use advertising cookies. This helps us improve the site and measure our advertising.',
+    body: 'We count visits without identifying you. With your consent, we measure clicks and use advertising cookies to improve the site and measure our advertising.',
     policy: 'Privacy policy', reject: 'Reject all', accept: 'Accept all', settings: 'Cookie settings',
     save: 'Save choices', necessary: 'Necessary', always: 'Always on',
     analytics: 'Analytics, provided by Lovable', advertising: 'Advertising, provided by Meta',
@@ -56,7 +57,11 @@ export default function CookieConsent() {
     ro.observe(panelRef.current);
     return () => ro.disconnect();
   }, [open, onPolicy, settings]);
-  useEffect(() => { document.body.style.paddingBottom = panelHeight ? `${panelHeight}px` : ''; }, [panelHeight]);
+  useEffect(() => {
+    const previous = document.body.style.paddingBottom;
+    if (panelHeight) document.body.style.paddingBottom = `${panelHeight}px`;
+    return () => { document.body.style.paddingBottom = previous; };
+  }, [panelHeight]);
 
   function openSettings() {
     setDraft({ analytics: readChoice('analytics') === 'granted', advertising: readChoice('advertising') === 'granted' });
@@ -69,8 +74,8 @@ export default function CookieConsent() {
   };
 
   const content = (
-    <div className="space-y-4">
-      <h2 className="font-display text-lg font-semibold">{settings ? tx.settings : tx.title}</h2>
+    <div className="space-y-3">
+      <h2 className="flex items-center gap-2 font-display text-base font-semibold"><ShieldCheck className="h-5 w-5 shrink-0 text-brand-petrol" aria-hidden="true" />{settings ? tx.settings : tx.title}</h2>
       {settings ? (
         <div className="space-y-3 text-sm">
           {gpc && <p className="text-muted-foreground">{tx.gpc}</p>}
@@ -84,18 +89,18 @@ export default function CookieConsent() {
           <p className="text-muted-foreground">{tx.refusal}</p>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
           {tx.body}{' '}<Link to={POLICY} className="underline underline-offset-2">{tx.policy}</Link>
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2">
         {settings ? (
-          <Button className="flex-1" onClick={saveDraft}>{tx.save}</Button>
+          <Button className="col-span-2 min-h-11" onClick={saveDraft}>{tx.save}</Button>
         ) : (
           <>
-            <Button className="flex-1" onClick={() => all('denied')}>{tx.reject}</Button>
-            <Button className="flex-1" onClick={() => all('granted')}>{tx.accept}</Button>
-            <Button variant="ghost" className="w-full" onClick={openSettings}>{tx.settings}</Button>
+            <Button className="min-h-11 px-2 text-xs sm:text-sm" onClick={() => all('denied')}>{tx.reject}</Button>
+            <Button className="min-h-11 px-2 text-xs sm:text-sm" onClick={() => all('granted')}>{tx.accept}</Button>
+            <Button variant="ghost" className="col-span-2 min-h-11 text-xs" onClick={openSettings}>{tx.settings}</Button>
           </>
         )}
       </div>
@@ -105,21 +110,21 @@ export default function CookieConsent() {
   return (
     <>
       <button type="button" onClick={openSettings}
-        className="fixed bottom-2 left-2 z-40 rounded bg-background/80 px-2 py-1 text-[11px] text-muted-foreground backdrop-blur hover:text-foreground">
-        {tx.settings}
+        className="fixed bottom-2 left-2 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/95 text-muted-foreground shadow-sm backdrop-blur hover:text-foreground" aria-label={tx.settings} title={tx.settings}>
+        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
       </button>
       {open && onPolicy && (
-        <div ref={panelRef} role="region" aria-label={tx.title} className="fixed inset-x-0 bottom-0 z-50 border-t bg-background p-5 shadow-lg">
+        <div ref={panelRef} role="region" aria-label={tx.title} className="fixed inset-x-0 bottom-0 z-[70] max-h-[85dvh] overflow-y-auto rounded-t-2xl border-t bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg">
           <div className="mx-auto max-w-xl">{content}</div>
         </div>
       )}
       <DialogPrimitive.Root open={open && !onPolicy}>
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/60" />
+          <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-black/20 backdrop-blur-[2px]" />
           <DialogPrimitive.Content
             onEscapeKeyDown={(e) => e.preventDefault()} onInteractOutside={(e) => e.preventDefault()}
             aria-describedby={undefined}
-            className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-background p-6 shadow-xl">
+            className="fixed inset-x-0 bottom-0 z-[70] max-h-[85dvh] overflow-y-auto rounded-t-2xl border border-border bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[440px] sm:rounded-2xl sm:p-5">
             <DialogPrimitive.Title className="sr-only">{tx.title}</DialogPrimitive.Title>
             {content}
           </DialogPrimitive.Content>

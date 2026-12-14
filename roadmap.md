@@ -12,3 +12,12 @@
 - [x] Gesamte Oberfläche Deutsch/Englisch übersetzen, inklusive Admin und Herstelleransichten
 - [x] Sprachwahl speichern und Deutschland-spezifische Voreinstellung anhand Browsereinstellungen testen (keine externen Anfragen)
 - [x] Sprachwechsel, Kontaktanfrage und mobile Darstellung überprüfen
+
+- [x] Mobile-First-Hamburger-Menü und Einbindungsdialog mit kopierbarem Demo-Code ergänzen
+- [x] Schließbare Tutorial-Karte und Wiederaufruf ergänzen
+- [x] Cookie-Banner kompakter gestalten, Einwilligungen unverändert schützen
+- [x] Mobile/Desktop und DE/EN: Menü, Tutorial, Code, Cookie-Auswahl, Preisübersicht und Maße prüfen (320/390/1280 px)
+- [ ] Aktuelle Geschäftsanschrift bestätigen und endgültige AGB liefern (öffentliche Anbieterdaten übernommen; wartet auf Inhaber)
+- [x] Firmendaten von nech.de und verlinktem Lebenslauf lesen und mit Quellenhinweis ins Impressum übernehmen
+
+- [ ] Bestehenden Vorschaufehler `data-tsd-source` in der 3D-Darstellung separat beheben (nicht Teil der UI-Änderung; Editor-Geometrie unverändert)

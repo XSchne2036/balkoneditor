@@ -1,4 +1,3 @@
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useTranslation } from '@/lib/i18n';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
@@ -7,12 +6,22 @@ import { LoaderScreen } from '@/components/mrermin/LoaderScreen';
 import { Stage3D } from '@/components/mrermin/Stage3D';
 import { WizardPanel } from '@/components/mrermin/WizardPanel';
 import { SummarySheet } from '@/components/mrermin/SummarySheet';
-import { ThemeToggle } from '@/components/mrermin/ThemeToggle';
+import { EditorMenu } from '@/components/mrermin/EditorMenu';
+import { EditorTutorial } from '@/components/mrermin/EditorTutorial';
 import { useConfigurator } from '@/store/mrermin';
 
 const MrErmin = () => {
   const { t, language } = useTranslation();
   const [ready, setReady] = useState(false);
+  const embedded = new URLSearchParams(window.location.search).get('embed') === '1';
+  const [tutorial, setTutorial] = useState(() => {
+    if (embedded) return false;
+    try { return localStorage.getItem('balkoneditor-tutorial-dismissed') !== '1'; } catch { return true; }
+  });
+  const closeTutorial = () => {
+    setTutorial(false);
+    try { localStorage.setItem('balkoneditor-tutorial-dismissed', '1'); } catch { /* Optional preference. */ }
+  };
   const next = useConfigurator((s) => s.next);
   const prev = useConfigurator((s) => s.prev);
 
@@ -31,6 +40,7 @@ const MrErmin = () => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;
+      if (document.querySelector('[role="dialog"][data-state="open"]')) return;
       if (e.key === 'ArrowRight') next();
       if (e.key === 'ArrowLeft') prev();
     };
@@ -56,18 +66,18 @@ const MrErmin = () => {
 
       {!ready && <LoaderScreen />}
 
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-surface px-4 py-3 lg:px-6">
+      <header className="sticky top-0 z-30 flex h-[73px] items-center justify-between gap-2 border-b border-border bg-surface px-3 py-3 lg:px-6">
         <MrErminLogo />
         <div className="flex items-center gap-2">
-          <LanguageSwitcher />
-          <ThemeToggle />
           <SummarySheet />
+          <EditorMenu onTutorial={() => setTutorial(true)} />
         </div>
       </header>
 
       <main className="flex flex-col lg:h-[calc(100vh-73px)] lg:flex-row">
-        <div className="sticky top-[73px] z-10 h-[40vh] w-full bg-background lg:static lg:h-full lg:w-[60%]">
+        <div className="sticky top-[73px] z-10 h-[40vh] w-full bg-background lg:relative lg:top-0 lg:h-full lg:w-[60%]">
           <Stage3D />
+          <EditorTutorial open={tutorial} onClose={closeTutorial} onOpen={() => setTutorial(true)} />
         </div>
         <div className="nd-panel w-full lg:h-full lg:w-[40%]">
           <WizardPanel />

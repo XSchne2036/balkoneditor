@@ -6,3 +6,6 @@
 - Keep UI translations in a shared dictionary and language store, separate from configuration IDs and geometry, so changing language never changes the configured balcony.
 - Resolve saved language before country information; use browser region only as a documented fallback and never treat language or timezone as confirmed geolocation.
 - Gate every ad/analytics tag (e.g. Meta Pixel in `src/lib/meta-pixel.ts`) on `canTrack` from `src/lib/consent.ts`; the single banner lives in `CookieConsent` so consent is never bypassed.
+
+- Keep editor navigation, licensing information and tutorial in DOM-only components outside Stage3D; the embed query hides first-run onboarding, not configuration controls, so host pages retain the same editor.
+- Keep consent redesigns in CookieConsent with existing purpose-specific save/read gates and equal accept/reject controls; presentation changes must not alter tracking permission.
