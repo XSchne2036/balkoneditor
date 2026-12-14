@@ -24,7 +24,6 @@ export const english: Record<string, string> = {
   "Bitte warten…": "Please wait…",
   "Link senden": "Send link",
   "Mit Google fortfahren": "Continue with Google",
-  "Mit Lovable fortfahren": "Continue with Lovable",
   "Bereits ein Konto? Anmelden": "Already have an account? Sign in",
   "Neues Konto erstellen": "Create a new account",
   "Zur Anmeldung": "Back to sign-in",
