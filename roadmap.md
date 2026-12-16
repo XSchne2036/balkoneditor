@@ -49,3 +49,7 @@
 
 ## Markenauftritt
 - [x] Sichtbaren Lovable-Anmeldebutton und Anbieterlabel im Cookie-Dialog entfernen, öffentliche Domainverweise auf balkoneditor.de setzen; Datenschutzhinweise korrekt erhalten und Oberfläche prüfen
+
+## Modell-Einbindungsanfragen
+- [x] Downloadlink und Kontaktdaten geschützt speichern, WhatsApp-Entwurf sowie 490 € und 14 Tage anzeigen; Speichern, Neuladen, Nachricht und mobile Ansicht geprüft
+WhatsApp wird vom Kunden selbst gesendet; automatische Benachrichtigungen sind nicht eingerichtet und erfordern eine separat verbundene Versandschnittstelle.

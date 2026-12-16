@@ -68,6 +68,51 @@ export type Database = {
           },
         ]
       }
+      model_requests: {
+        Row: {
+          company_name: string
+          contact_email: string
+          contact_name: string
+          contact_phone: string
+          created_at: string
+          download_url: string
+          id: string
+          notes: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_name: string
+          contact_email: string
+          contact_name: string
+          contact_phone: string
+          created_at?: string
+          download_url: string
+          id?: string
+          notes?: string
+          user_id: string
+        }
+        Update: {
+          company_name?: string
+          contact_email?: string
+          contact_name?: string
+          contact_phone?: string
+          created_at?: string
+          download_url?: string
+          id?: string
+          notes?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "model_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           company_name: string

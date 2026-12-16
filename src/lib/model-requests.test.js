@@ -1,0 +1,7 @@
+import { test, expect } from 'bun:test';
+import { modelRequestSchema, modelRequestWhatsApp, MODEL_SETUP_EUROS, MODEL_INTEGRATION_DAYS } from './model-requests';
+const input = {company_name:'Metallbau Beispiel',contact_name:'Erika Beispiel',contact_email:'erika@example.com',contact_phone:'+49123456789',download_url:'https://www.dropbox.com/example?dl=1',notes:'14 Geländer im selben Format'};
+test('Modell-Einrichtung kostet 490 Euro',()=>expect(MODEL_SETUP_EUROS).toBe(490));
+test('Einbindung binnen 14 Tagen, nicht Werktagen',()=>expect(MODEL_INTEGRATION_DAYS).toBe(14));
+test('WhatsApp-Anfrage geht mit Downloadlink und Kontaktdaten an den bestätigten Support',()=>{const url=new URL(modelRequestWhatsApp('request-1',input));expect(url.pathname).toBe('/4917641661893');const text=url.searchParams.get('text');for(const value of ['request-1',input.company_name,input.contact_email,input.contact_phone,input.download_url,'490 €','14 Tagen'])expect(text).toContain(value)});
+test('Downloadlinks sind HTTPS ohne eingebettete Zugangsdaten',()=>{expect(modelRequestSchema.safeParse(input).success).toBe(true);for(const download_url of ['ftp://example.com/file','javascript:alert(1)','https://user:password@example.com/file'])expect(modelRequestSchema.safeParse({...input,download_url}).success).toBe(false)});

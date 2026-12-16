@@ -25,3 +25,5 @@
 - Keep MrErmin as the sole editor; retired /classic and /c/* URLs redirect to /, and the former preset-only /admin redirects to /kunden, so old links cannot revive the rejected preset workflow.
 
 - Keep customer-facing branding limited to Mr.Ermin and balkoneditor.de; retain accurate provider disclosures on privacy pages and platform-managed preview/auth integrations for operation.
+
+- Keep model enquiries owner-scoped in model_requests and transfer contact details through an explicit customer-initiated WhatsApp link; saving never implies sending, payment or automatic 3D integration.
